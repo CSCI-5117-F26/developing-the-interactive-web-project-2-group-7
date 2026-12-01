@@ -1,6 +1,151 @@
 body {
-    margin: 0;
-    background-color: #F0F0F0;
-    color: #1F1F1F;
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+	margin: 0;
+	background-color: #f0f0f0;
+	color: #1f1f1f;
+	font-family:
+		Inter,
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		sans-serif;
+}
+
+.icon-button {
+	background: none;
+	border: none;
+	color: inherit;
+	font-size: 20px;
+	cursor: pointer;
+	width: 44px;
+	height: 44px;
+}
+
+.pill-button {
+	background-color: white;
+	border: 1px solid #3b3b3b;
+	border-radius: 30px;
+	font-weight: 600;
+}
+
+dialog {
+	border: none;
+	padding: 2rem;
+	border-radius: 20px;
+	width: 90%;
+	max-width: 420px;
+	box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+	color: black;
+}
+
+dialog::backdrop {
+	background-color: rgba(0, 0, 0, 0.5);
+}
+
+dialog h4 {
+	margin: 0 0 1rem 0;
+	font-size: 1.4rem;
+	font-weight: 700;
+}
+
+dialog p {
+	margin: 0 0 1.5rem 0;
+}
+
+.dialog-buttons {
+	text-align: right;
+	margin-top: 1rem;
+}
+
+.dialog-buttons .pure-button {
+	margin-left: 12px;
+	padding: 0.6em 1.8em;
+	border-radius: 30px;
+}
+
+.button-cancel {
+	background-color: #d9d9d9;
+	border: 1px solid #cccccc;
+}
+
+.button-confirm {
+	background-color: #ff7878;
+}
+
+.button-confirm-dark {
+	background-color: #3b3b3b;
+	color: white;
+}
+
+.board {
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 24px;
+	box-sizing: border-box;
+}
+
+.note-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 16px;
+}
+.tool-page {
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 16px;
+	box-sizing: border-box;
+}
+
+.tool-title {
+	font-size: 26px;
+	font-weight: 500;
+	margin: 0;
+}
+
+.event-name {
+	font-size: 19px;
+	font-weight: 500;
+	margin: 12px 0 4px 0;
+}
+
+.tools-label {
+	color: #5f5f5f;
+	font-size: 14px;
+	margin: 0 0 16px 0;
+}
+
+.item-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.item-row {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 60px;
+	padding: 12px 16px;
+	margin-bottom: 10px;
+	background-color: white;
+	border: 1px solid #d4d4d4;
+	border-radius: 10px;
+	box-sizing: border-box;
+}
+
+.item-row input[type='checkbox'] {
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	accent-color: #3b3b3b;
+}
+
+.item-title {
+	display: block;
+	font-weight: 700;
+}
+
+.item-sub {
+	display: block;
+	font-size: 13px;
+	color: #5f5f5f;
 }
