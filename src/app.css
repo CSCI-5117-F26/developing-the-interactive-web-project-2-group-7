@@ -7,24 +7,24 @@
 @plugin '@tailwindcss/typography';
 
 :root {
-    --background: #f7f7f7;
-    --foreground: #1f1f1f;
+    --background: #f1f7f6;
+    --foreground: #234d51;
     --card: #ffffff;
-    --card-foreground: #1f1f1f;
+    --card-foreground: #234d51;
     --popover: #ffffff;
-    --popover-foreground: #1f1f1f;
-    --primary: #a451bf;
+    --popover-foreground: #234d51;
+    --primary: #427f9b;
     --primary-foreground: #ffffff;
-    --secondary: #f3e8fa;
-    --secondary-foreground: #1f1f1f;
-    --muted: #f0f0f0;
-    --muted-foreground: #737373;
-    --accent: #f3e8fa;
-    --accent-foreground: #71368a;
+    --secondary: #dcefeb;
+    --secondary-foreground: #234d51;
+    --muted: #edf4f3;
+    --muted-foreground: #536b7b;
+    --accent: #dcebf7;
+    --accent-foreground: #305e78;
     --destructive: #dc2626;
-    --border: #e5e5e5;
-    --input: #e5e5e5;
-    --ring: #a451bf;
+    --border: #d5e4e5;
+    --input: #d5e4e5;
+    --ring: #427f9b;
     --radius: 0.75rem;
 }
 
@@ -58,14 +58,6 @@
 
 body {
 	margin: 0;
-	background-color: #f0f0f0;
-	color: #1f1f1f;
-	font-family:
-		Inter,
-		system-ui,
-		-apple-system,
-		'Segoe UI',
-		sans-serif;
 }
 
 .icon-button {
@@ -218,4 +210,19 @@ dialog p {
 	html {
 		@apply font-sans;
 	}
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100dvh;
+    background: linear-gradient(
+        120deg,
+        #e0f3df,
+        #c7e8e5,
+        #b9d4f6
+    );
+}
+
+.page-content {
+    flex: 1;
 }
