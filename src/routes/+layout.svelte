@@ -1,4 +1,6 @@
 <script lang="ts">
+	import '../app.css';
+
 	// import DemoLinks from './demo/DemoLinks.svelte';
 	import favicon from '#lib/assets/favicon.svg';
 	import '../app.css';

@@ -1,5 +1,7 @@
-<script>
-    import 'bulma/css/bulma.min.css'
+<script lang="ts">
+    import { getLocalTimeZone, today } from '@internationalized/date';
+    import { Calendar } from '#lib/components/ui/calendar/index.js';
+    let value = $state(today(getLocalTimeZone()));
 </script>
 
 <div class="calendar-info">
@@ -16,8 +18,11 @@
         <h4>DECEMBER 2026</h4>
         
         <div class="calendar-card">
-            <h2>December 2026</h2>
-            <!-- TODO Calendar -->
+            <Calendar
+                type="single"
+                bind:value
+                class="rounded-xl bg-card p-6 [--cell-size:5rem]"
+            />
         </div>
 
     </section>
