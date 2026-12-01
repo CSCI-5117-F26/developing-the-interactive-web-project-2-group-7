@@ -215,12 +215,9 @@ dialog p {
 .app-layout {
     display: flex;
     min-height: 100dvh;
-    background: linear-gradient(
-        120deg,
-        #e0f3df,
-        #c7e8e5,
-        #b9d4f6
-    );
+    background:
+        url('/landscape.png') bottom center / cover no-repeat,
+        linear-gradient(120deg, #e0f3df, #c7e8e5, #b9d4f6);
 }
 
 .page-content {

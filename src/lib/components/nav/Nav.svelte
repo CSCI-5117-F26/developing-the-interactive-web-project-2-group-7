@@ -5,7 +5,7 @@
 </script>
 
 <nav class="navigation">
-    <h2 class="app-name"><i class="fa-solid fa-earth-americas"></i> Planit</h2>
+    <h2 class="app-name"><i class="fa-solid fa-earth-americas"></i> Plan-it</h2>
 
     <div class="nav-links">
         <a href="/" class="nav-link"
