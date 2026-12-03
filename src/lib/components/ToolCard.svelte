@@ -1,8 +1,8 @@
 <script>
-	let { title, subtitle } = $props();
+	let { title, subtitle, href } = $props();
 </script>
 
-<div class="card">
+<a class="card" href={href}>
 	<div class="icon"></div>
 
 	<div class="text">
@@ -11,7 +11,7 @@
 	</div>
 
 	<span>&gt;</span>
-</div>
+</a>
 
 <style>
 	.card {
@@ -19,15 +19,18 @@
 		align-items: center;
 		gap: 12px;
 		border: 1px solid #ccc;
-		border-radius: 5px;
-		padding: 16px;
+		border-radius: 8px;
+		padding: 16px 12px;
 		background-color: white;
+		color: black;
+		text-decoration: none;
 	}
 
 	.icon {
-		height: 32px;
-		width: 32px;
+		height: 28px;
+		width: 28px;
 		background-color: #bbb;
+		border-radius: 4px;
 		flex-shrink: 0;
 	}
 
@@ -35,7 +38,18 @@
 		flex-grow: 1;
 	}
 
-	h4, p {
+	h4 {
 		margin: 0;
+		font-size: 15px;
+	}
+
+	p {
+		margin-top: 4px;
+		margin-bottom: 0;
+		font-size: 13px;
+	}
+
+	span {
+		font-size: 18px;
 	}
 </style>

@@ -3,12 +3,12 @@
 	import ProgressCard from "#lib/components/ProgressCard.svelte";
 
 	let tools = [
-		{ title: "To-do List", subtitle: "4 / 12 tasks" },
-		{ title: "Wishlist", subtitle: "2 items" },
-		{ title: "Guest List", subtitle: "8 guests" },
-		{ title: "Itinerary", subtitle: "4 activities" },
-		{ title: "Budget Tracker", subtitle: "$200 / $500" },
-		{ title: "Inspo Board", subtitle: "6 ideas" }
+		{ title: "To-do List", subtitle: "4 / 12 tasks", href: "todo" },
+		{ title: "Wishlist", subtitle: "2 items", href: "wishlist" },
+		{ title: "Guest List", subtitle: "8 guests", href: "guests" },
+		{ title: "Itinerary", subtitle: "4 activities", href: "itinerary" },
+		{ title: "Budget Tracker", subtitle: "$200 / $500", href: "budget" },
+		{ title: "Inspo Board", subtitle: "6 ideas", href: "inspo" }
 	];
 </script>
 
@@ -43,7 +43,7 @@
 
 	<div class="tools-grid">
 		{#each tools as tool}
-			<ToolCard title={tool.title} subtitle={tool.subtitle} />
+			<ToolCard title={tool.title} subtitle={tool.subtitle} href={tool.href} />
 		{/each}
 	</div>
 
