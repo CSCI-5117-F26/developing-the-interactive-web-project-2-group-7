@@ -124,6 +124,7 @@
 			{/if}
 		</section>
 
+		<!-- I might change this later to be a popup component instead of an entire route but I'm leaving it alone for now -Amelia -->
 		<a class="create-button" href="/create-party">
 			<i class="fa-solid fa-plus" aria-hidden="true"></i> Create New Event
 		</a>
