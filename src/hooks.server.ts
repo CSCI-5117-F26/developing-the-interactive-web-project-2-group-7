@@ -1,38 +1,35 @@
-// BELOW is the prebuilt sveltekit version of this file if you add betterauth at setup
-// import type { Handle } from '@sveltejs/kit/hooks';
-// import { building } from '$app/env';
-// import { auth } from '#lib/server/auth.ts';
-// import { svelteKitHandler } from 'better-auth/svelte-kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { redirect } from '@sveltejs/kit';
+import { building } from '$app/env';
+import { svelteKitHandler } from 'better-auth/svelte-kit';
+import { auth } from '#lib/auth.server.js';
 
-// const handleBetterAuth: Handle = async ({ event, resolve }) => {
-// 	const session = await auth.api.getSession({ headers: event.request.headers });
+// logged-out visitor can see only these pages
+const PUBLIC_PATHS = ['/', '/login', '/signup'];
+// logged-in user go straight to the app
+const AUTH_PAGES = ['/login', '/signup'];
 
-// 	if (session) {
-// 		event.locals.session = session.session;
-// 		event.locals.user = session.user;
-// 	}
+// Runs on every request to the server
+export const handle: Handle = async ({ event, resolve }) => {
+	const session = await auth.api.getSession({ headers: event.request.headers });
 
-// 	return svelteKitHandler({ event, resolve, auth, building });
-// };
+	// Make session and user available to every load function / action
+	if (session) {
+		event.locals.session = session.session;
+		event.locals.user = session.user;
+	}
 
-// export const handle: Handle = handleBetterAuth;
+	const path = event.url.pathname;
+	const isAuthApi = path.startsWith('/api/auth');
 
-import { auth } from "#lib/auth.server.js";
-import { svelteKitHandler } from "better-auth/svelte-kit";
-import { building } from "$app/env";
+	if (!building && !isAuthApi) {
+		if (!session && !PUBLIC_PATHS.includes(path)) {
+			redirect(303, `/login?redirectTo=${encodeURIComponent(path + event.url.search)}`);
+		}
+		if (session && AUTH_PAGES.includes(path)) {
+			redirect(303, '/');
+		}
+	}
 
-// called everytime the server receives a request
-export async function handle({ event, resolve }) {
-
-    const session = await auth.api.getSession({
-    headers: event.request.headers,
-  });
-
-  // Make session and user available on server
-  if (session) {
-    event.locals.session = session.session;
-    event.locals.user = session.user;
-  }
-
-  return svelteKitHandler({ event, resolve, auth, building });
-}
+	return svelteKitHandler({ event, resolve, auth, building });
+};

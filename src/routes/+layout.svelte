@@ -1,12 +1,13 @@
 <script lang="ts">
 	import '../app.css';
+	import '@fortawesome/fontawesome-free/css/all.min.css';
 
 	// import DemoLinks from './demo/DemoLinks.svelte';
 	import favicon from '#lib/assets/favicon.svg';
 	import Nav from '#lib/components/nav/Nav.svelte';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { data, children }: LayoutProps = $props();
 </script>
 
 <svelte:head>
@@ -14,7 +15,10 @@
 </svelte:head>
 
 <div class="app-layout">
-	<Nav />
+	<!-- Logged-out visitors only see the splash/login/signup pages, so no nav for them -->
+	{#if data.user}
+		<Nav />
+	{/if}
 	<main class="page-content">
 		{@render children()}
 	</main>

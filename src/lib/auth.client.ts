@@ -1,1 +1,5 @@
-import { createAuthClient } from "better-auth/svelte"; // make sure to import from better-auth/svelte export const authClient = createAuthClient({ // you can pass client configuration here });
+import { createAuthClient } from 'better-auth/svelte';
+
+// Browser-side auth client
+// For client-only things like authClient.useSession(); sign-in/up/out go through form actions
+export const authClient = createAuthClient();
