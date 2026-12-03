@@ -46,7 +46,7 @@
 	{#if next}
 		<!-- Next up -->
 		<section aria-labelledby="next-up-title">
-			<a class="next-card" href="/events/{next.id}">
+			<a class="next-card" href="/events/{next.id}/details">
 				<div class="next-top">
 					<h2 id="next-up-title" class="next-label">Next up</h2>
 					<span class="badge">{countdownLabel(next.date)}</span>
@@ -92,7 +92,7 @@
 				<ul class="event-list">
 					{#each later as event (event.id)}
 						<li>
-							<a class="event-row" href="/events/{event.id}">
+							<a class="event-row" href="/events/{event.id}/details">
 								<span class="event-thumb" aria-hidden="true">
 									<i class="fa-solid {eventIcon(event.type)}"></i>
 								</span>
