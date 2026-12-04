@@ -13,7 +13,7 @@ const SUMMARY_FIELDS = { name: 1, type: 1, date: 1, time: 1, location: 1, todos:
 const byDue = (a: { due: string }, b: { due: string }) =>
 	(a.due || '9999').localeCompare(b.due || '9999');
 
-function summarize(doc: StoredEvent): EventSummary {
+export function summarize(doc: StoredEvent): EventSummary {
 	const todos: Todo[] = doc.todos ?? [];
 	const open = todos.filter((t) => !t.done).sort(byDue);
 

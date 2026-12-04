@@ -14,10 +14,10 @@
 
 <div class="section-header">
 	<h3>{sectionTitle}</h3>
-	<button type="button" class="add-button" onclick={openDialog}>{buttonLabel}</button>
+	<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;" onclick={openDialog}>{buttonLabel}</button>
 </div>
 
-<dialog bind:this={dialog}>
+<dialog bind:this={dialog} style="margin: auto;">
 	<div class="dialog-header">
 		<h3>{dialogTitle}</h3>
 		<button type="button" class="close-button" aria-label="Close" onclick={closeDialog}>
@@ -68,28 +68,8 @@
 
 	h3 {
 		margin: 0;
-	}
-
-	.add-button {
-		background-color: white;
-		color: black;
-		border: 1px solid #999;
-		border-radius: 12px;
-		padding: 4px 16px;
-		font-size: 14px;
-		font-weight: bold;
-	}
-
-	dialog {
-		border: none;
-		border-radius: 24px;
-		padding: 20px;
-		width: 300px;
-	}
-
-	dialog::backdrop {
-		background-color: gray;
-		opacity: 0.75;
+		font-size: 18px;
+		font-weight: 700;
 	}
 
 	.dialog-header {
@@ -100,10 +80,11 @@
 	}
 
 	.close-button {
-		background-color: white;
+		background-color: transparent;
 		border: none;
 		padding: 0;
 		font-size: 18px;
+		cursor: pointer;
 	}
 
 	.field-label {
@@ -114,15 +95,15 @@
 	}
 
 	.optional {
-		color: #777;
+		color: var(--muted-foreground);
 	}
 
 	.field-box {
 		width: 100%;
 		padding: 12px;
 		margin-bottom: 16px;
-		border: 1px solid #999;
-		border-radius: 8px;
+		border: 1px solid var(--input);
+		border-radius: var(--radius);
 		box-sizing: border-box;
 		font-size: 16px;
 	}
@@ -148,14 +129,15 @@
 		flex-grow: 1;
 		text-align: center;
 		padding: 12px;
-		border: 1px solid #999;
+		border: 1px solid var(--input);
 		font-size: 14px;
 		font-weight: bold;
+		cursor: pointer;
 	}
 
 	.choice-group input:checked + label {
-		background-color: #333;
-		color: white;
+		background-color: var(--primary);
+		color: var(--primary-foreground);
 	}
 
 	.save-button {
@@ -164,12 +146,13 @@
 		margin-top: 8px;
 		margin-left: auto;
 		margin-right: auto;
-		background-color: #333;
-		color: white;
+		background-color: var(--primary);
+		color: var(--primary-foreground);
 		border: none;
-		border-radius: 20px;
+		border-radius: 999px;
 		padding: 12px;
 		font-size: 16px;
 		font-weight: bold;
+		cursor: pointer;
 	}
 </style>
