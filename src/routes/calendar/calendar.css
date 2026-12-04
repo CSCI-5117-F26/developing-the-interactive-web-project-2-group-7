@@ -1,0 +1,57 @@
+.calendar-page {
+    padding: 32px;
+}
+
+.calendar-info {
+    margin-bottom: 32px;
+}
+
+.calendar-info h1 {
+    margin: 8px 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.calendar-info p {
+    font-size: 14px;
+    color: var(--muted-foreground);
+}
+
+.calendar-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.calendar-top {
+    flex-shrink: 0;
+}
+
+.calendar-card {
+    --cell-size: 5rem;
+    padding: 12px;
+}
+
+.calendar-card, .event-card {
+    background-color: var(--card);
+    border-radius: var(--radius);
+}
+
+.events {
+    flex: 1;
+    min-width: 0;
+}
+
+.upcoming {
+    margin-top: 32px;
+}
+
+.event-card {
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}

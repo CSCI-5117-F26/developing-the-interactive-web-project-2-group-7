@@ -1,0 +1,181 @@
+/* Shared styles for splash, login and signup. Mobile-first: base styles are for phones,
+   the media query at the bottom adds the floating card look on bigger screens - might change later */
+
+.auth-page {
+	min-height: 100dvh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px 16px;
+	box-sizing: border-box;
+}
+
+.auth-card {
+	width: 100%;
+	max-width: 400px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 16px;
+}
+
+.auth-logo {
+	width: 88px;
+	height: 88px;
+	display: grid;
+	place-items: center;
+	border-radius: 24px;
+	background-color: var(--primary);
+	color: var(--primary-foreground);
+	font-size: 44px;
+	box-shadow: 0 8px 24px rgb(66 127 155 / 30%);
+}
+
+.auth-title {
+	margin: 0;
+	font-size: 28px;
+	font-weight: 700;
+	color: var(--foreground);
+}
+
+.auth-subtitle {
+	margin: -8px 0 8px;
+	color: var(--muted-foreground);
+	font-size: 15px;
+}
+
+.auth-form {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.auth-field {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.auth-field > .field-icon {
+	position: absolute;
+	left: 18px;
+	color: var(--muted-foreground);
+	pointer-events: none;
+}
+
+.auth-field input {
+	width: 100%;
+	height: 48px;
+	padding: 0 48px 0 46px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background-color: var(--card);
+	color: var(--foreground);
+	font-size: 16px; /* 16px :stops iOS Safari from zooming on focus */
+	box-sizing: border-box;
+}
+
+.auth-field input:focus {
+	outline: none;
+	border-color: var(--ring);
+	box-shadow: 0 0 0 3px rgb(66 127 155 / 25%);
+}
+
+.auth-field input[aria-invalid='true'] {
+	border-color: var(--destructive);
+}
+
+.password-toggle {
+	position: absolute;
+	right: 4px;
+	width: 44px;
+	height: 44px;
+	border: none;
+	background: none;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	border-radius: 999px;
+}
+
+.auth-hint {
+	margin: -4px 0 0 18px;
+	text-align: left;
+	font-size: 13px;
+	color: var(--muted-foreground);
+}
+
+.auth-error {
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: var(--radius);
+	background-color: rgb(220 38 38 / 10%);
+	color: var(--destructive);
+	font-size: 14px;
+	text-align: left;
+}
+
+.auth-button {
+	width: 100%;
+	height: 48px;
+	margin-top: 8px;
+	border: 1px solid var(--primary);
+	border-radius: 999px;
+	background-color: var(--primary);
+	color: var(--primary-foreground);
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+}
+
+.auth-button:hover {
+	filter: brightness(1.08);
+}
+
+.auth-button:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.auth-button.secondary {
+	background-color: var(--card);
+	color: var(--primary);
+}
+
+.auth-switch {
+	margin: 4px 0 0;
+	font-size: 14px;
+	color: var(--foreground);
+}
+
+.auth-switch a {
+	display: block;
+	font-weight: 700;
+	color: var(--primary);
+	text-decoration: underline;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* Tablet or desktop: float the form on a card over the landscape background */
+@media (min-width: 640px) {
+	.auth-card {
+		padding: 40px 36px;
+		border-radius: 24px;
+		background-color: rgb(255 255 255 / 60%);
+		backdrop-filter: blur(10px);
+		box-shadow: 0 10px 40px rgb(35 77 81 / 15%);
+	}
+}
