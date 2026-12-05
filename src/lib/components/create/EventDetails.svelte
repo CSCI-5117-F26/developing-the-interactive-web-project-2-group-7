@@ -7,7 +7,6 @@
 </div>
 
 <div class ="detail-container">
-<form>
     <div class="detail-input-container">
         <div>Event name *</div>
         <input class="detail-input" type=text required placeholder="Enter your event name...">
@@ -30,11 +29,6 @@
         <div>Location *</div>
         <input class="detail-input" type="text" required placeholder="Enter your event location...">
     </div>
-    <div class="nav-buttons-container">
-        <button id="back-button" class="pill-button">Back</button>
-        <button id="next-button" class="pill-button" type=submit>Next</button>
-    </div>
-</form>
 </div>
 
 <style>
@@ -45,21 +39,8 @@
         margin:5%;
         
     }
-    .pill-button {
-        padding:5px;
-        margin:5%;
-        
-    }
-    .nav-buttons-container {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        
-    }
+    
     #date-time-box {
         display: flex;
-    }
-    #next-button {
-        color:var(--background);
-        background-color:var(--foreground);
     }
 </style>
