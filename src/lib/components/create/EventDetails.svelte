@@ -1,5 +1,5 @@
 <script lang="ts">
-	// TODO: Make this form submit to backend
+	
 </script>
 
 <div style="margin:10%">

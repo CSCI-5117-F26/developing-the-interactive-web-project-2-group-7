@@ -3,7 +3,7 @@ let {label="EventName", icon, group=$bindable(), name="event"} = $props()
 </script>
 
 <label class="widget-container">
-    <input type="radio" {name}>
+    <input type="radio" {name} required>
     <div class="widget-content">
     <div style="font-size:300%;"><i class="fa-solid {icon}"></i></div>
     <div><p class="event-name">{label}</p></div>
