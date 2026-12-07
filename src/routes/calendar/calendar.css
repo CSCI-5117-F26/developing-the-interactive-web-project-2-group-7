@@ -48,10 +48,38 @@
 
 .event-card {
     padding: 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .section-title {
     font-size: 14px;
     font-weight: 600;
     margin-bottom: 16px;
+}
+
+.card-chevron {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.event-info h3 {
+    font-weight: 600;
+}
+
+.event-info p {
+    font-size: 14px;
+    color: var(--muted-foreground);
+}
+
+a.event-card:hover {
+    background-color: var(--accent);
 }
