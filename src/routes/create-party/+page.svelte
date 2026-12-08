@@ -125,10 +125,11 @@
 </div>
 
 <style>
+	/* matching home page width */
 	.create-page {
-		max-width: 720px;
+		max-width: 900px;
 		margin: 0 auto;
-		padding: 16px;
+		padding: 24px 16px 32px;
 		box-sizing: border-box;
 	}
 
@@ -195,9 +196,9 @@
 		font-size: 14px;
 	}
 
-	@media (min-width: 640px) {
+	@media (min-width: 768px) {
 		.create-page {
-			padding: 32px;
+			padding: 40px 48px;
 		}
 	}
 </style>
