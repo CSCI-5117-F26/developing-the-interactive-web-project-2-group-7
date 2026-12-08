@@ -1,32 +1,59 @@
 <script>
 	import ToolCard from "#lib/components/ToolCard.svelte";
 	import ProgressCard from "#lib/components/ProgressCard.svelte";
+	import ConfirmDialog from "#lib/components/ConfirmDialog.svelte";
+	import { formatLongDate, formatMonthDay, formatTime } from "#lib/dates.js";
+	import { eventIcon } from "#lib/event-icons.js";
 
-	let tools = [
-		{ title: "To-do List", subtitle: "4 / 12 tasks", href: "todo" },
-		{ title: "Wishlist", subtitle: "2 items", href: "wishlist" },
-		{ title: "Guest List", subtitle: "8 guests", href: "guests" },
-		{ title: "Itinerary", subtitle: "4 activities", href: "itinerary" },
-		{ title: "Budget Tracker", subtitle: "$200 / $500", href: "budget" },
-		{ title: "Inspo Board", subtitle: "6 ideas", href: "inspo" }
-	];
+	let { data } = $props();
+
+	let tools = $derived([
+		{ title: "To-do List", subtitle: data.event.tasksDone + " / " + data.event.tasksTotal + " tasks", href: "todo", icon: "fa-list-check" },
+		{ title: "Wishlist", subtitle: data.wishlistCount + " items", href: "wishlist", icon: "fa-gift" },
+		{ title: "Guest List", subtitle: data.guestCount + " guests", href: "guests", icon: "fa-user-group" },
+		{ title: "Itinerary", subtitle: data.itineraryCount + " activities", href: "itinerary", icon: "fa-clock" },
+		{ title: "Budget Tracker", subtitle: "$" + data.budgetTotal + " budget", href: "budget", icon: "fa-wallet" }
+	]);
+
+	let deleteDialog;
+
+	function askDelete() {
+		deleteDialog.open();
+	}
 </script>
+
+<svelte:head>
+	<title>{data.event.name} · Plan-it</title>
+</svelte:head>
 
 <div class="content">
 	<div class="top-bar">
-		<a href="/" class="back-link" aria-label="Back"><i class="fa-solid fa-chevron-left"></i></a>
-		<button type="button" class="menu-button" aria-label="More options"><i class="fa-solid fa-ellipsis"></i></button>
+		<a href="/" aria-label="Back" style="color: var(--foreground); font-size: 20px; text-decoration: none;">
+			<i class="fa-solid fa-chevron-left"></i>
+		</a>
+		<button type="button" class="menu-button" aria-label="More options" onclick={askDelete}>
+			<i class="fa-solid fa-ellipsis"></i>
+		</button>
 	</div>
 
 	<div class="event-info">
-		<div class="event-icon"><i class="fa-solid fa-gift"></i></div>
+		<div class="event-icon"><i class="fa-solid {eventIcon(data.event.type)}"></i></div>
 		<div>
-			<h1 class="event-title">Alex's birthday party</h1>
-			<p class="event-detail"><i class="fa-solid fa-calendar"></i> Sun, Nov 29, 2026 | 9:00 pm</p>
-			<p class="event-detail"><i class="fa-solid fa-location-dot"></i> Coffman Memorial Union</p>
+			<h1 class="event-title">{data.event.name}</h1>
+			<p class="event-detail">
+				<i class="fa-regular fa-calendar"></i>
+				{formatLongDate(data.event.date)}
+				{#if data.event.time}
+					| {formatTime(data.event.time)}
+				{/if}
+			</p>
+			{#if data.event.location}
+				<p class="event-detail"><i class="fa-solid fa-location-dot"></i> {data.event.location}</p>
+			{/if}
 		</div>
 	</div>
-    	<div class="event-actions">
+
+	<div style="display: flex; gap: 12px; margin-bottom: 24px;">
 		<button type="button" class="edit-details-button">
 			<i class="fa-solid fa-pen"></i> Edit details
 		</button>
@@ -34,30 +61,46 @@
 			<i class="fa-solid fa-share-nodes"></i> Share Invite
 		</button>
 	</div>
-	<ProgressCard done={4} total={12} />
+
+	<ProgressCard done={data.event.tasksDone} total={data.event.tasksTotal} />
 
 	<div class="section-header">
 		<h3>Event Tools</h3>
-		<button type="button" class="edit-tools-button">Edit tools</button>
+		<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">Edit tools</button>
 	</div>
 
 	<div class="tools-grid">
 		{#each tools as tool}
-			<ToolCard title={tool.title} subtitle={tool.subtitle} href={tool.href} />
+			<ToolCard title={tool.title} subtitle={tool.subtitle} href={tool.href} icon={tool.icon} />
 		{/each}
 	</div>
 
 	<div class="next-up">
 		<h3>Next Up</h3>
 
-		<div class="task">
-			<input type="checkbox" id="next-task" class="task-checkbox" />
-			<div>
-				<label for="next-task" class="task-name">Decorate living room</label>
-				<p class="task-due">Due: Nov 19</p>
+		{#if data.event.nextTask}
+			<div class="task">
+				<input type="checkbox" id="next-task" class="task-checkbox" />
+				<div>
+					<label for="next-task" class="task-name">{data.event.nextTask.task}</label>
+					{#if data.event.nextTask.due}
+						<p class="task-due">Due: {formatMonthDay(data.event.nextTask.due)}</p>
+					{/if}
+				</div>
 			</div>
-		</div>
+		{:else if data.event.tasksTotal > 0}
+			<p style="margin-top: 12px; color: var(--muted-foreground);">All tasks done!</p>
+		{:else}
+			<p style="margin-top: 12px; color: var(--muted-foreground);">No tasks yet</p>
+		{/if}
 	</div>
+
+	<ConfirmDialog
+		bind:this={deleteDialog}
+		message="Are you sure you want to delete this event?"
+		confirmLabel="Delete"
+		action="?/delete"
+	/>
 </div>
 
 <style>
@@ -65,6 +108,83 @@
 		max-width: 960px;
 		margin: auto;
 		padding: 16px;
+	}
+
+	.top-bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 16px;
+	}
+
+	.menu-button {
+		width: 32px;
+		height: 32px;
+		border: 2px solid var(--foreground);
+		border-radius: 50%;
+		background-color: transparent;
+		color: var(--foreground);
+		padding: 0;
+		font-size: 14px;
+		cursor: pointer;
+	}
+
+	.event-info {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: 16px;
+	}
+
+	.event-icon {
+		width: 80px;
+		height: 80px;
+		background-color: var(--card);
+		color: var(--primary);
+		border-radius: var(--radius);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		font-size: 36px;
+		flex-shrink: 0;
+	}
+
+	.event-title {
+		margin-top: 0;
+		margin-bottom: 8px;
+		font-size: 22px;
+		font-weight: 600;
+	}
+
+	.event-detail {
+		margin-top: 4px;
+		margin-bottom: 0;
+		font-size: 14px;
+		color: var(--muted-foreground);
+	}
+
+	.edit-details-button {
+		flex-grow: 1;
+		background-color: var(--card);
+		color: var(--primary);
+		border: 1px solid var(--primary);
+		border-radius: 999px;
+		padding: 10px;
+		font-size: 15px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.share-button {
+		flex-grow: 1;
+		background-color: var(--primary);
+		color: var(--primary-foreground);
+		border: 1px solid var(--primary);
+		border-radius: 999px;
+		padding: 10px;
+		font-size: 15px;
+		font-weight: 600;
+		cursor: pointer;
 	}
 
 	.section-header {
@@ -76,49 +196,42 @@
 
 	h3 {
 		margin: 0;
-	}
-
-	.edit-tools-button {
-		background-color: white;
-		color: black;
-		border: 1px solid #ccc;
-		border-radius: 12px;
-		padding: 6px 16px;
-		font-size: 14px;
+		font-size: 18px;
+		font-weight: 700;
 	}
 
 	.tools-grid {
 		display: grid;
-		grid-template-columns: 150px 150px;
+		grid-template-columns: 1fr 1fr;
 		gap: 12px;
-		justify-content: center;
 	}
 
 	/* mobile first, 768px */
 	@media (min-width: 768px) {
 		.tools-grid {
-			grid-template-columns: 220px 220px 220px;
+			grid-template-columns: 1fr 1fr 1fr;
 		}
 	}
 
 	.next-up {
-		background-color: #ddd;
-		border-radius: 12px;
-		padding: 16px;
-		margin-top: 16px;
+		background-color: var(--secondary);
+		border-radius: var(--radius);
+		padding: 20px;
+		margin-top: 24px;
 	}
 
 	.task {
 		display: flex;
 		align-items: center;
-		gap: 12px;
+		gap: 16px;
 		margin-top: 12px;
 	}
 
 	.task-checkbox {
-		width: 30px;
-		height: 30px;
+		width: 32px;
+		height: 32px;
 		flex-shrink: 0;
+		color: var(--primary);
 	}
 
 	.task-name {
@@ -126,7 +239,9 @@
 	}
 
 	.task-due {
-		margin: 0;
-		font-size: 14px;
+		margin-top: 4px;
+		margin-bottom: 0;
+		font-size: 13px;
+		color: var(--muted-foreground);
 	}
 </style>

@@ -2,6 +2,7 @@
 	import { enhance } from '$app/forms';
 	import './home.css';
 	import ProgressBar from '#lib/components/ProgressBar.svelte';
+	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import {
 		countdownLabel,
 		daysUntil,
@@ -26,6 +27,12 @@
 	const firstName = $derived(user.name.split(' ')[0]);
 
 	let seeding = $state(false);
+
+	let logoutDialog;
+
+	function askLogout() {
+		logoutDialog.open();
+	}
 </script>
 
 <div class="home-page">
@@ -36,17 +43,15 @@
 			<p class="home-tagline">Plan, organize, and have a stress-free event</p>
 		</div>
 		<!-- Temoporary logout for testing-->
-		<form method="POST" action="/logout">
-			<button class="home-logout" aria-label="Log out" title="Log out">
-				<i class="fa-solid fa-arrow-right-from-bracket"></i>
-			</button>
-		</form>
+		<button class="home-logout" aria-label="Log out" title="Log out" onclick={askLogout}>
+			<i class="fa-solid fa-arrow-right-from-bracket"></i>
+		</button>
 	</header>
 
 	{#if next}
 		<!-- Next up -->
 		<section aria-labelledby="next-up-title">
-			<a class="next-card" href="/events/{next.id}">
+			<a class="next-card" href="/events/{next.id}/details">
 				<div class="next-top">
 					<h2 id="next-up-title" class="next-label">Next up</h2>
 					<span class="badge">{countdownLabel(next.date)}</span>
@@ -92,7 +97,7 @@
 				<ul class="event-list">
 					{#each later as event (event.id)}
 						<li>
-							<a class="event-row" href="/events/{event.id}">
+							<a class="event-row" href="/events/{event.id}/details">
 								<span class="event-thumb" aria-hidden="true">
 									<i class="fa-solid {eventIcon(event.type)}"></i>
 								</span>
@@ -156,4 +161,11 @@
 			{/if}
 		</section>
 	{/if}
+
+	<ConfirmDialog
+		bind:this={logoutDialog}
+		message="Are you sure you want to log out?"
+		confirmLabel="Log out"
+		action="/logout"
+	/>
 </div>

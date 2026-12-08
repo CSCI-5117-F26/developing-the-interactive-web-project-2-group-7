@@ -64,7 +64,7 @@
 					{#each shown as event (event.id)}
 						{@const isPast = daysUntil(event.date) < 0}
 						<li>
-							<a class="event-card" class:past={isPast} href="/events/{event.id}">
+							<a class="event-card" class:past={isPast} href="/events/{event.id}/details">
 								<span class="card-thumb" aria-hidden="true">
 									<i class="fa-solid {eventIcon(event.type)}"></i>
 								</span>
