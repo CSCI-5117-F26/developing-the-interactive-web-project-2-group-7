@@ -5,8 +5,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
-    margin: 0 auto;
-    
+	margin: 0 auto;
 }
 
 /* Header */
@@ -285,8 +284,7 @@
 
 /* Empty state */
 .empty-state {
-	max-width: 420px;
-	margin: 32px auto 0;
+	margin: 32px 0 0;
 	padding: 32px 24px;
 	border-radius: var(--radius-xl);
 	background-color: rgb(255 255 255 / 70%);
@@ -344,5 +342,9 @@
 		width: auto;
 		align-self: center;
 		padding: 0 36px;
+	}
+	
+	.empty-state .create-button {
+		display: inline-flex;
 	}
 }
