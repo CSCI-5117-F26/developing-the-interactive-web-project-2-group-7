@@ -1,8 +1,15 @@
 <script lang="ts">
     import type { PageProps } from './$types';
+    import ConfirmDialog from "#lib/components/ConfirmDialog.svelte";
     let { data }: PageProps = $props();
     let upcoming = $state(0)
     let past = $state(0)
+
+    let logoutDialog;
+
+    function askLogout() {
+        logoutDialog.open();
+    }
 </script>
 
 <svelte:head>
@@ -30,8 +37,16 @@
 
 <!-- TODO add functionality to log out button -->
 <div class="logout-container">
-<button class="pill-button">Log out</button>
+<button class="pill-button" onclick={askLogout}>Log out</button>
 </div>
+
+<!-- logout confirmation dialog -->
+<ConfirmDialog
+    bind:this={logoutDialog}
+    message="Are you sure you want to log out?"
+    confirmLabel="Log out"
+    action="/logout"
+/>
 
 <style>
     .profile-container {
@@ -72,7 +87,3 @@
         display: flex;
     }
 </style>
-
-
-
-
