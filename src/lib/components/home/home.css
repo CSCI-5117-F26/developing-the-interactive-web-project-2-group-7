@@ -309,17 +309,6 @@
 	color: var(--muted-foreground);
 }
 
-.dev-button {
-	margin-top: 16px;
-	padding: 8px 14px;
-	border: 1px dashed var(--muted-foreground);
-	border-radius: 999px;
-	background: none;
-	color: var(--muted-foreground);
-	font-size: 13px;
-	cursor: pointer;
-}
-
 /* Bigger screens */
 @media (min-width: 768px) {
 	.home-page {

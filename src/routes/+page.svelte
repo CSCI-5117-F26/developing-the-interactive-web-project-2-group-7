@@ -12,7 +12,7 @@
 
 <!-- logged-in users skip the splash and land straight on Home -->
 {#if data.user}
-	<Home user={data.user} events={data.events} dev={data.dev} />
+	<Home user={data.user} events={data.events} />
 {:else}
 	<Splash />
 {/if}

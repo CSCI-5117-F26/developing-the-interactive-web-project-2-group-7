@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
 	import './home.css';
 	import ProgressBar from '#lib/components/ProgressBar.svelte';
 	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
@@ -14,19 +13,13 @@
 	import { eventIcon } from '#lib/event-icons.js';
 	import type { EventSummary } from '#lib/types.js';
 
-	let {
-		user,
-		events,
-		dev = false
-	}: { user: { name: string }; events: EventSummary[]; dev?: boolean } = $props();
+	let { user, events }: { user: { name: string }; events: EventSummary[] } = $props();
 
 	// "Upcoming" uses the user's local date.
 	const upcoming = $derived(events.filter((e) => daysUntil(e.date) >= 0));
 	const next = $derived(upcoming[0]);
 	const later = $derived(upcoming.slice(1, 4));
 	const firstName = $derived(user.name.split(' ')[0]);
-
-	let seeding = $state(false);
 
 	let logoutDialog;
 
@@ -141,24 +134,6 @@
 			<a class="create-button" href="/create-party">
 				<i class="fa-solid fa-plus" aria-hidden="true"></i> Create New Event
 			</a>
-
-			{#if dev}
-				<form
-					method="POST"
-					action="?/addSampleEvents"
-					use:enhance={() => {
-						seeding = true;
-						return async ({ update }) => {
-							await update();
-							seeding = false;
-						};
-					}}
-				>
-					<button class="dev-button" disabled={seeding}>
-						{seeding ? 'Adding…' : 'Add sample events (dev only)'}
-					</button>
-				</form>
-			{/if}
 		</section>
 	{/if}
 
