@@ -1,0 +1,20 @@
+import { redirect } from "@sveltejs/kit";
+import { ObjectId } from "mongodb";
+import { eventsCollection } from "#lib/events.server.js";
+
+export const actions = {
+    add: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const item = String(formData.get("item"));
+        const quantity = Number(formData.get("quantity"));
+        const link = String(formData.get("link"));
+        const price = Number(formData.get("price"));
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { $push: { wishlist: { id: Date.now(), item: item, quantity: quantity, link: link, price: price, bought: false } } }
+        );
+
+        redirect(303, "/events/" + params.id + "/wishlist");
+    },
+};
