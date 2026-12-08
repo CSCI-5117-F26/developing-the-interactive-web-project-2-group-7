@@ -1,8 +1,9 @@
 <script>
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
-	import { sampleEvent } from "#lib/template-data.js";
 	import { formatMonthDay } from "#lib/dates.js";
+
+	let { data } = $props();
 
 	let taskFields = [
 		{ label: "Task", name: "task", type: "text", optional: false },
@@ -12,7 +13,7 @@
 </script>
 
 <div class="tool-page">
-	<ToolPageHeader title="To-do List" eventName={sampleEvent.name} />
+	<ToolPageHeader title="To-do List" eventName={data.eventName} />
 
 	<AddItemDialog
 		sectionTitle="Tasks"
@@ -22,7 +23,7 @@
 	/>
 
 	<ul class="item-list">
-		{#each sampleEvent.todos as todo (todo.id)}
+		{#each data.todos as todo (todo.id)}
 			<li class="item-row">
 				<input type="checkbox" checked={todo.done} aria-label="Done" />
 				<div style="flex-grow: 1;">
@@ -37,6 +38,8 @@
 					<i class="fa-solid fa-pen"></i>
 				</button>
 			</li>
+		{:else}
+			<p class="item-sub">No tasks yet.</p>
 		{/each}
 	</ul>
 </div>

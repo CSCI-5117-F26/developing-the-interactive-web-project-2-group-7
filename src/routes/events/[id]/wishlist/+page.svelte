@@ -1,7 +1,8 @@
 <script>
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
-	import { sampleEvent } from "#lib/template-data.js";
+
+	let { data } = $props();
 
 	let itemFields = [
 		{ label: "Item", name: "item", type: "text", optional: false },
@@ -12,7 +13,7 @@
 </script>
 
 <div class="tool-page">
-	<ToolPageHeader title="Wishlist" eventName={sampleEvent.name} />
+	<ToolPageHeader title="Wishlist" eventName={data.eventName} />
 
 	<AddItemDialog
 		sectionTitle="Items to buy"
@@ -22,7 +23,7 @@
 	/>
 
 	<ul class="item-list">
-		{#each sampleEvent.wishlist as item (item.id)}
+		{#each data.wishlist as item (item.id)}
 			<li class="item-row">
 				<input type="checkbox" checked={item.bought} aria-label="Bought" />
 				<div style="flex-grow: 1;">
@@ -36,6 +37,8 @@
 					<i class="fa-solid fa-pen"></i>
 				</button>
 			</li>
+		{:else}
+			<p class="item-sub">No items yet.</p>
 		{/each}
 	</ul>
 </div>

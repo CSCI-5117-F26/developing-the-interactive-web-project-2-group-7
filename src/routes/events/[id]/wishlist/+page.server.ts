@@ -1,6 +1,22 @@
-import { redirect } from "@sveltejs/kit";
+import { error, redirect } from "@sveltejs/kit";
 import { ObjectId } from "mongodb";
 import { eventsCollection } from "#lib/events.server.js";
+
+export async function load({ params, locals }) {
+    if (ObjectId.isValid(params.id) === false) {
+        error(404, "event not found");
+    }
+
+    const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), userId: locals.user!.id });
+    if (planEvent === null) {
+        error(404, "event not found");
+    }
+
+    return {
+        eventName: planEvent.name,
+        wishlist: planEvent.wishlist,
+    };
+}
 
 export const actions = {
     add: async ({ request, params, locals }) => {
