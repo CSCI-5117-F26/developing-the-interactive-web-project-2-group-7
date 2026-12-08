@@ -32,7 +32,7 @@
      <!-- Info display -->
     <div class="calendar-info">
         <header>
-            <p>Hi {data.user?.name ?? 'Guest'}!</p>
+            <!-- <p>Hi {data.user?.name ?? 'Guest'}!</p> -->
             <h1>Calendar</h1>
             <p>See your upcoming celebrations and events</p>
         </header>
