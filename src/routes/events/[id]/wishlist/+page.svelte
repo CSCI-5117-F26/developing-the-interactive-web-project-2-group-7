@@ -25,9 +25,23 @@
 	<ul class="item-list">
 		{#each data.wishlist as item (item.id)}
 			<li class="item-row">
-				<input type="checkbox" checked={item.bought} aria-label="Bought" />
+				{#if item.bought}
+					<form method="POST" action="?/markNotBought">
+						<input type="hidden" name="id" value={item.id} />
+						<button class="icon-button" type="submit" aria-label="Mark not bought: {item.item}">
+							<i class="fa-solid fa-square-check"></i>
+						</button>
+					</form>
+				{:else}
+					<form method="POST" action="?/markBought">
+						<input type="hidden" name="id" value={item.id} />
+						<button class="icon-button" type="submit" aria-label="Mark bought: {item.item}">
+							<i class="fa-regular fa-square"></i>
+						</button>
+					</form>
+				{/if}
 				<div style="flex-grow: 1;">
-					<span class="item-title">{item.item}</span>
+					<span class="item-title" class:done={item.bought}>{item.item}</span>
 					<span class="item-sub">Qty: {item.quantity}</span>
 				</div>
 				{#if item.price}
@@ -42,3 +56,10 @@
 		{/each}
 	</ul>
 </div>
+
+<style>
+	.done {
+		color: var(--muted-foreground);
+		text-decoration: line-through;
+	}
+</style>

@@ -25,12 +25,24 @@
 	<ul class="item-list">
 		{#each data.todos as todo (todo.id)}
 			<li class="item-row">
-				<input type="checkbox" checked={todo.done} aria-label="Done" />
+				{#if todo.done}
+					<form method="POST" action="?/markNotDone">
+						<input type="hidden" name="id" value={todo.id} />
+						<button class="icon-button" type="submit" aria-label="Mark not done: {todo.task}">
+							<i class="fa-solid fa-square-check"></i>
+						</button>
+					</form>
+				{:else}
+					<form method="POST" action="?/markDone">
+						<input type="hidden" name="id" value={todo.id} />
+						<button class="icon-button" type="submit" aria-label="Mark done: {todo.task}">
+							<i class="fa-regular fa-square"></i>
+						</button>
+					</form>
+				{/if}
 				<div style="flex-grow: 1;">
-					<span class="item-title">{todo.task}</span>
-					{#if todo.done}
-						<span class="item-sub">Done</span>
-					{:else if todo.due}
+					<span class="item-title" class:done={todo.done}>{todo.task}</span>
+					{#if todo.due}
 						<span class="item-sub">Due: {formatMonthDay(todo.due)}</span>
 					{/if}
 				</div>
@@ -43,3 +55,10 @@
 		{/each}
 	</ul>
 </div>
+
+<style>
+	.done {
+		color: var(--muted-foreground);
+		text-decoration: line-through;
+	}
+</style>

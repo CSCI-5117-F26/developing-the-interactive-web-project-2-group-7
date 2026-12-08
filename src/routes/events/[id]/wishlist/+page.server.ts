@@ -33,4 +33,28 @@ export const actions = {
 
         redirect(303, "/events/" + params.id + "/wishlist");
     },
+
+    markBought: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id, "wishlist.id": id },
+            { $set: { "wishlist.$.bought": true } }
+        );
+
+        redirect(303, "/events/" + params.id + "/wishlist");
+    },
+
+    markNotBought: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id, "wishlist.id": id },
+            { $set: { "wishlist.$.bought": false } }
+        );
+
+        redirect(303, "/events/" + params.id + "/wishlist");
+    },
 };
