@@ -1,0 +1,65 @@
+<script>
+	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
+	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
+
+	let { data } = $props();
+
+	let itemFields = [
+		{ label: "Item", name: "item", type: "text", optional: false },
+		{ label: "Quantity", name: "quantity", type: "number", optional: false },
+		{ label: "Link", name: "link", type: "url", optional: true },
+		{ label: "Price", name: "price", type: "number", step: "0.01", optional: true }
+	];
+</script>
+
+<div class="tool-page">
+	<ToolPageHeader title="Wishlist" eventName={data.eventName} />
+
+	<AddItemDialog
+		sectionTitle="Items to buy"
+		buttonLabel="+ Add item"
+		dialogTitle="Add Wishlist Item"
+		fields={itemFields}
+	/>
+
+	<ul class="item-list">
+		{#each data.wishlist as item (item.id)}
+			<li class="item-row">
+				{#if item.bought}
+					<form method="POST" action="?/markNotBought">
+						<input type="hidden" name="id" value={item.id} />
+						<button class="icon-button" type="submit" aria-label="Mark not bought: {item.item}">
+							<i class="fa-solid fa-square-check"></i>
+						</button>
+					</form>
+				{:else}
+					<form method="POST" action="?/markBought">
+						<input type="hidden" name="id" value={item.id} />
+						<button class="icon-button" type="submit" aria-label="Mark bought: {item.item}">
+							<i class="fa-regular fa-square"></i>
+						</button>
+					</form>
+				{/if}
+				<div style="flex-grow: 1;">
+					<span class="item-title" class:done={item.bought}>{item.item}</span>
+					<span class="item-sub">Qty: {item.quantity}</span>
+				</div>
+				{#if item.price}
+					<span style="font-weight: 700;">{"$" + item.price}</span>
+				{/if}
+				<button type="button" class="icon-button" aria-label="Edit item" style="font-size: 16px;">
+					<i class="fa-solid fa-pen"></i>
+				</button>
+			</li>
+		{:else}
+			<p class="item-sub">No items yet.</p>
+		{/each}
+	</ul>
+</div>
+
+<style>
+	.done {
+		color: var(--muted-foreground);
+		text-decoration: line-through;
+	}
+</style>
