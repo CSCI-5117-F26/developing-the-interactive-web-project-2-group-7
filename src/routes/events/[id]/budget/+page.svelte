@@ -2,7 +2,8 @@
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
 	import ProgressBar from "#lib/components/ProgressBar.svelte";
-	import { sampleEvent } from "#lib/template-data.js";
+
+	let { data } = $props();
 
 	let expenseFields = [
 		{ label: "Expense name", name: "name", type: "text", optional: false },
@@ -12,7 +13,7 @@
 </script>
 
 <div class="tool-page">
-	<ToolPageHeader title="Budget Tracker" eventName={sampleEvent.name} />
+	<ToolPageHeader title="Budget Tracker" eventName={data.eventName} />
 
 	<div class="budget-card">
 		<div style="display: flex; justify-content: space-between; align-items: center;">
@@ -22,14 +23,14 @@
 			</button>
 		</div>
 
-		<p style="margin: 8px 0; font-size: 24px;">{"$" + sampleEvent.budget.total}</p>
+		<p style="margin: 8px 0; font-size: 24px;">{"$" + data.total}</p>
 
 		<div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-			<span class="item-sub">Spent: 0</span>
-			<span class="item-sub">Remaining: 0</span>
+			<span class="item-sub">Spent: {"$" + data.spent}</span>
+			<span class="item-sub">Remaining: {"$" + (data.total - data.spent)}</span>
 		</div>
 
-		<ProgressBar done={100} total={sampleEvent.budget.total} label="Budget spent" />
+		<ProgressBar done={data.spent} total={data.total} label="Budget spent" />
 	</div>
 
 	<AddItemDialog
@@ -40,14 +41,16 @@
 	/>
 
 	<ul class="item-list">
-		{#each sampleEvent.budget.expenses as expense (expense.id)}
+		{#each data.expenses as expense (expense.id)}
 			<li class="item-row">
 				<span class="item-title" style="flex-grow: 1;">{expense.name}</span>
 				<span>{"$" + expense.amount}</span>
-				<button type="button" class="icon-button" aria-label="Delete expense" style="font-size: 16px;">
-					<i class="fa-regular fa-trash-can"></i>
+				<button type="button" class="icon-button" aria-label="Edit expense" style="font-size: 16px;">
+					<i class="fa-solid fa-pen"></i>
 				</button>
 			</li>
+		{:else}
+			<p class="item-sub">No expenses yet.</p>
 		{/each}
 	</ul>
 </div>

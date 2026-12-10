@@ -14,46 +14,22 @@ export async function load({ params, locals }) {
 
     return {
         eventName: planEvent.name,
-        todos: planEvent.todos,
+        itinerary: planEvent.itinerary,
     };
 }
 
 export const actions = {
     add: async ({ request, params, locals }) => {
         const formData = await request.formData();
-        const task = String(formData.get("task"));
-        const due = String(formData.get("due"));
-        const notes = String(formData.get("notes"));
+        const title = String(formData.get("title"));
+        const time = String(formData.get("time"));
+        const description = String(formData.get("description"));
 
         await eventsCollection.updateOne(
             { _id: new ObjectId(params.id), userId: locals.user!.id },
-            { $push: { todos: { id: Date.now(), task: task, due: due, notes: notes, done: false } } }
+            { $push: { itinerary: { id: Date.now(), title: title, time: time, description: description } } }
         );
 
-        redirect(303, "/events/" + params.id + "/todo");
-    },
-
-    markDone: async ({ request, params, locals }) => {
-        const formData = await request.formData();
-        const id = Number(formData.get("id"));
-
-        await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "todos.id": id },
-            { $set: { "todos.$.done": true } }
-        );
-
-        redirect(303, "/events/" + params.id + "/todo");
-    },
-
-    markNotDone: async ({ request, params, locals }) => {
-        const formData = await request.formData();
-        const id = Number(formData.get("id"));
-
-        await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "todos.id": id },
-            { $set: { "todos.$.done": false } }
-        );
-
-        redirect(303, "/events/" + params.id + "/todo");
+        redirect(303, "/events/" + params.id + "/itinerary");
     },
 };

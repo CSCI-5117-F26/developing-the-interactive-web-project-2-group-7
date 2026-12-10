@@ -1,7 +1,8 @@
 <script>
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
-	import { sampleEvent } from "#lib/template-data.js";
+
+	let { data } = $props();
 
 	let guestFields = [
 		{ label: "Name", name: "name", type: "text", optional: false },
@@ -12,17 +13,17 @@
 </script>
 
 <div class="tool-page">
-	<ToolPageHeader title="Guest List" eventName={sampleEvent.name} />
+	<ToolPageHeader title="Guest List" eventName={data.eventName} />
 
 	<AddItemDialog
-		sectionTitle={"Guests (" + sampleEvent.guests.length + ")"}
+		sectionTitle={"Guests (" + data.guests.length + ")"}
 		buttonLabel="+ Add Guest"
 		dialogTitle="Add Guest"
 		fields={guestFields}
 	/>
 
 	<ul class="item-list">
-		{#each sampleEvent.guests as guest (guest.id)}
+		{#each data.guests as guest (guest.id)}
 			<li class="item-row">
 				<div style="flex-grow: 1;">
 					<span class="item-title">{guest.name}</span>
@@ -36,7 +37,12 @@
 				<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">
 					{guest.rsvp}
 				</button>
+				<button type="button" class="icon-button" aria-label="Edit guest" style="font-size: 16px;">
+					<i class="fa-solid fa-pen"></i>
+				</button>
 			</li>
+		{:else}
+			<p class="item-sub">No guests yet.</p>
 		{/each}
 	</ul>
 </div>

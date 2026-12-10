@@ -56,4 +56,14 @@ export const actions = {
 
         redirect(303, "/events/" + params.id + "/todo");
     },
+
+    edit: async({request, params, locals}) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+    },
+
+    delete: async({request, params, locals}) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+    },
 };

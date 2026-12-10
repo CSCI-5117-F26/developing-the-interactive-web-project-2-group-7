@@ -12,46 +12,29 @@ export async function load({ params, locals }) {
         error(404, "event not found");
     }
 
+    let spent = 0;
+    for (const expense of planEvent.budget.expenses) {
+        spent = spent + expense.amount;
+    }
+
     return {
         eventName: planEvent.name,
-        budget: planEvent.budget,
+        total: planEvent.budget.total,
+        spent: spent,
+        expenses: planEvent.budget.expenses,
     };
 }
 
 export const actions = {
     add: async ({ request, params, locals }) => {
         const formData = await request.formData();
-        const task = String(formData.get("task"));
-        const due = String(formData.get("due"));
+        const name = String(formData.get("name"));
+        const amount = Number(formData.get("amount"));
         const notes = String(formData.get("notes"));
 
         await eventsCollection.updateOne(
             { _id: new ObjectId(params.id), userId: locals.user!.id },
-            { $push: { budget: { id: Date.now(), budget: task, due: due, notes: notes, done: false } } }
-        );
-
-        redirect(303, "/events/" + params.id + "/budget");
-    },
-
-    markDone: async ({ request, params, locals }) => {
-        const formData = await request.formData();
-        const id = Number(formData.get("id"));
-
-        await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "budget.id": id },
-            { $set: { "budget.$.done": true } }
-        );
-
-        redirect(303, "/events/" + params.id + "/budget");
-    },
-
-    markNotDone: async ({ request, params, locals }) => {
-        const formData = await request.formData();
-        const id = Number(formData.get("id"));
-
-        await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "todos.id": id },
-            { $set: { "budget.$.done": false } }
+            { $push: { "budget.expenses": { id: Date.now(), name: name, amount: amount, notes: notes } } }
         );
 
         redirect(303, "/events/" + params.id + "/budget");

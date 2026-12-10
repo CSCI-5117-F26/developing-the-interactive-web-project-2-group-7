@@ -1,8 +1,9 @@
 <script>
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
-	import { sampleEvent } from "#lib/template-data.js";
 	import { formatTime } from "#lib/dates.js";
+
+	let { data } = $props();
 
 	let itineraryFields = [
 		{ label: "Item", name: "title", type: "text", optional: false },
@@ -12,7 +13,7 @@
 </script>
 
 <div class="tool-page">
-	<ToolPageHeader title="Itinerary" eventName={sampleEvent.name} />
+	<ToolPageHeader title="Itinerary" eventName={data.eventName} />
 
 	<AddItemDialog
 		sectionTitle="Event Schedule"
@@ -22,18 +23,23 @@
 	/>
 
 	<ul class="item-list">
-		{#each sampleEvent.itinerary as activity (activity.id)}
+		{#each data.itinerary as activity (activity.id)}
 			<li style="display: flex; align-items: flex-start; gap: 16px;">
 				<span style="width: 80px; padding-top: 12px; font-weight: 700;">{formatTime(activity.time)}</span>
 				<div class="item-row" style="flex-grow: 1;">
-					<div>
+					<div style="flex-grow: 1;">
 						<span class="item-title">{activity.title}</span>
 						{#if activity.description}
 							<span class="item-sub">{activity.description}</span>
 						{/if}
 					</div>
+					<button type="button" class="icon-button" aria-label="Edit activity" style="font-size: 16px;">
+						<i class="fa-solid fa-pen"></i>
+					</button>
 				</div>
 			</li>
+		{:else}
+			<p class="item-sub">Nothing planned yet.</p>
 		{/each}
 	</ul>
 </div>

@@ -21,37 +21,20 @@ export async function load({ params, locals }) {
 export const actions = {
     add: async ({ request, params, locals }) => {
         const formData = await request.formData();
-        const guestname = String(formData.get("guestname"));
-        const due = String(formData.get("due"));
-        const notes = String(formData.get("notes"));
+        const name = String(formData.get("name"));
+        const phone = String(formData.get("phone"));
+        const email = String(formData.get("email"));
+        let rsvp: "Waiting" | "Yes" | "No" = "Waiting";
+        if (formData.get("rsvp") === "Yes") {
+            rsvp = "Yes";
+        }
+        if (formData.get("rsvp") === "No") {
+            rsvp = "No";
+        }
 
         await eventsCollection.updateOne(
             { _id: new ObjectId(params.id), userId: locals.user!.id },
-            { $push: { guests: { id: Date.now(), guestname: guestname, due: due, notes: notes, done: false } } }
-        );
-
-        redirect(303, "/events/" + params.id + "/todo");
-    },
-
-    markDone: async ({ request, params, locals }) => {
-        const formData = await request.formData();
-        const id = Number(formData.get("id"));
-
-        await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "guests.id": id },
-            { $set: { "guests.$.done": true } }
-        );
-
-        redirect(303, "/events/" + params.id + "/guests");
-    },
-
-    markNotDone: async ({ request, params, locals }) => {
-        const formData = await request.formData();
-        const id = Number(formData.get("id"));
-
-        await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "guests.id": id },
-            { $set: { "guests.$.done": false } }
+            { $push: { guests: { id: Date.now(), name: name, phone: phone, email: email, rsvp: rsvp } } }
         );
 
         redirect(303, "/events/" + params.id + "/guests");
