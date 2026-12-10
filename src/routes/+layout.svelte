@@ -3,15 +3,18 @@
 	import '@fortawesome/fontawesome-free/css/all.min.css';
 
 	// import DemoLinks from './demo/DemoLinks.svelte';
-	import favicon from '#lib/assets/favicon.svg';
+	// import favicon from '#lib/assets/favicon.svg';
+	import favicon from '#lib/assets/image.png';
 	import Nav from '#lib/components/nav/Nav.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
 </script>
 
+
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<!-- <link rel="icon" href={favicon} /> -->
+	 <link rel="icon" type="image/png" href={favicon}>
 </svelte:head>
 
 <div class="app-layout">
