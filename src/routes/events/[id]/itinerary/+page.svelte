@@ -3,7 +3,7 @@
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
 	import { formatTime } from "#lib/dates.js";
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	let itineraryFields = [
 		{ label: "Item", name: "title", type: "text", optional: false },
@@ -21,6 +21,10 @@
 		dialogTitle="Add Itinerary"
 		fields={itineraryFields}
 	/>
+
+	{#if form}
+		<p role="alert" style="color: var(--destructive); font-size: 14px; margin-bottom: 12px;">{form.message}</p>
+	{/if}
 
 	<ul class="item-list">
 		{#each data.itinerary as activity (activity.id)}

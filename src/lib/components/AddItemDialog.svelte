@@ -35,7 +35,7 @@
 			</label>
 
 			{#if field.type === "textarea"}
-				<textarea id={field.name} name={field.name} class="field-box"></textarea>
+				<textarea id={field.name} name={field.name} class="field-box" required={!field.optional}></textarea>
 			{:else if field.type === "choice"}
 				<div class="choice-group">
 					{#each field.options as option}
@@ -50,7 +50,7 @@
 					{/each}
 				</div>
 			{:else}
-				<input type={field.type} id={field.name} name={field.name} step={field.step} class="field-box" />
+				<input type={field.type} id={field.name} name={field.name} step={field.step} class="field-box" required={!field.optional} />
 			{/if}
 		{/each}
 

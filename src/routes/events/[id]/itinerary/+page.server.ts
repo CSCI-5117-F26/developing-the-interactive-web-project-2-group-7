@@ -1,4 +1,4 @@
-import { error, redirect } from "@sveltejs/kit";
+import { error, fail, redirect } from "@sveltejs/kit";
 import { ObjectId } from "mongodb";
 import { eventsCollection } from "#lib/events.server.js";
 
@@ -21,9 +21,16 @@ export async function load({ params, locals }) {
 export const actions = {
     add: async ({ request, params, locals }) => {
         const formData = await request.formData();
-        const title = String(formData.get("title"));
+        const title = String(formData.get("title")).trim();
         const time = String(formData.get("time"));
         const description = String(formData.get("description"));
+
+        if (title === "") {
+            return fail(400, { message: "Please enter an item." });
+        }
+        if (time === "") {
+            return fail(400, { message: "Please enter a time." });
+        }
 
         await eventsCollection.updateOne(
             { _id: new ObjectId(params.id), userId: locals.user!.id },

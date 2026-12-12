@@ -2,7 +2,7 @@
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	let itemFields = [
 		{ label: "Item", name: "item", type: "text", optional: false },
@@ -21,6 +21,10 @@
 		dialogTitle="Add Wishlist Item"
 		fields={itemFields}
 	/>
+
+	{#if form}
+		<p role="alert" style="color: var(--destructive); font-size: 14px; margin-bottom: 12px;">{form.message}</p>
+	{/if}
 
 	<ul class="item-list">
 		{#each data.wishlist as item (item.id)}

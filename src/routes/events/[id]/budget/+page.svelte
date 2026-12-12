@@ -3,7 +3,7 @@
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
 	import ProgressBar from "#lib/components/ProgressBar.svelte";
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	let expenseFields = [
 		{ label: "Expense name", name: "name", type: "text", optional: false },
@@ -39,6 +39,10 @@
 		dialogTitle="Add Expense"
 		fields={expenseFields}
 	/>
+
+	{#if form}
+		<p role="alert" style="color: var(--destructive); font-size: 14px; margin-bottom: 12px;">{form.message}</p>
+	{/if}
 
 	<ul class="item-list">
 		{#each data.expenses as expense (expense.id)}

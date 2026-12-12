@@ -2,7 +2,7 @@
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	let guestFields = [
 		{ label: "Name", name: "name", type: "text", optional: false },
@@ -21,6 +21,10 @@
 		dialogTitle="Add Guest"
 		fields={guestFields}
 	/>
+
+	{#if form}
+		<p role="alert" style="color: var(--destructive); font-size: 14px; margin-bottom: 12px;">{form.message}</p>
+	{/if}
 
 	<ul class="item-list">
 		{#each data.guests as guest (guest.id)}

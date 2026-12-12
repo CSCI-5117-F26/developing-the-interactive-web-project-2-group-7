@@ -3,7 +3,7 @@
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
 	import { formatMonthDay } from "#lib/dates.js";
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	let taskFields = [
 		{ label: "Task", name: "task", type: "text", optional: false },
@@ -21,6 +21,10 @@
 		dialogTitle="Add Task"
 		fields={taskFields}
 	/>
+
+	{#if form}
+		<p role="alert" style="color: var(--destructive); font-size: 14px; margin-bottom: 12px;">{form.message}</p>
+	{/if}
 
 	<ul class="item-list">
 		{#each data.todos as todo (todo.id)}
