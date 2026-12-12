@@ -1,6 +1,7 @@
 <script>
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
+	import EditItemDialog from "#lib/components/EditItemDialog.svelte";
 	import { formatTime } from "#lib/dates.js";
 
 	let { data, form } = $props();
@@ -37,9 +38,7 @@
 							<span class="item-sub">{activity.description}</span>
 						{/if}
 					</div>
-					<button type="button" class="icon-button" aria-label="Edit activity" style="font-size: 16px;">
-						<i class="fa-solid fa-pen"></i>
-					</button>
+					<EditItemDialog dialogTitle="Edit Itinerary" fields={itineraryFields} item={activity} />
 				</div>
 			</li>
 		{:else}

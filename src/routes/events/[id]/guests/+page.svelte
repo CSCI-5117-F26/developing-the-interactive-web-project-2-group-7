@@ -1,6 +1,7 @@
 <script>
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
+	import EditItemDialog from "#lib/components/EditItemDialog.svelte";
 
 	let { data, form } = $props();
 
@@ -41,9 +42,7 @@
 				<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">
 					{guest.rsvp}
 				</button>
-				<button type="button" class="icon-button" aria-label="Edit guest" style="font-size: 16px;">
-					<i class="fa-solid fa-pen"></i>
-				</button>
+				<EditItemDialog dialogTitle="Edit Guest" fields={guestFields} item={guest} />
 			</li>
 		{:else}
 			<p class="item-sub">No guests yet.</p>

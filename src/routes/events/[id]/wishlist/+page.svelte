@@ -1,6 +1,7 @@
 <script>
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
+	import EditItemDialog from "#lib/components/EditItemDialog.svelte";
 
 	let { data, form } = $props();
 
@@ -51,9 +52,7 @@
 				{#if item.price}
 					<span style="font-weight: 700;">{"$" + item.price}</span>
 				{/if}
-				<button type="button" class="icon-button" aria-label="Edit item" style="font-size: 16px;">
-					<i class="fa-solid fa-pen"></i>
-				</button>
+				<EditItemDialog dialogTitle="Edit Wishlist Item" fields={itemFields} item={item} />
 			</li>
 		{:else}
 			<p class="item-sub">No items yet.</p>

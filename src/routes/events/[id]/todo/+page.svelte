@@ -1,6 +1,7 @@
 <script>
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
+	import EditItemDialog from "#lib/components/EditItemDialog.svelte";
 	import { formatMonthDay } from "#lib/dates.js";
 
 	let { data, form } = $props();
@@ -50,9 +51,7 @@
 						<span class="item-sub">Due: {formatMonthDay(todo.due)}</span>
 					{/if}
 				</div>
-				<button type="button" class="icon-button" aria-label="Edit task" style="font-size: 16px;">
-					<i class="fa-solid fa-pen"></i>
-				</button>
+				<EditItemDialog dialogTitle="Edit Task" fields={taskFields} item={todo} />
 			</li>
 		{:else}
 			<p class="item-sub">No tasks yet.</p>

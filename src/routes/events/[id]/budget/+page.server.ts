@@ -46,4 +46,54 @@ export const actions = {
 
         redirect(303, "/events/" + params.id + "/budget");
     },
+
+    edit: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+        const name = String(formData.get("name")).trim();
+        const amount = Number(formData.get("amount"));
+        const notes = String(formData.get("notes"));
+
+        if (name === "") {
+            return fail(400, { message: "Please enter an expense name." });
+        }
+        if (amount <= 0) {
+            return fail(400, { message: "Please enter an amount more than 0." });
+        }
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id, "budget.expenses.id": id },
+            { $set: { "budget.expenses.$.name": name, "budget.expenses.$.amount": amount, "budget.expenses.$.notes": notes } }
+        );
+
+        redirect(303, "/events/" + params.id + "/budget");
+    },
+
+    delete: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { $pull: { "budget.expenses": { id: id } } }
+        );
+
+        redirect(303, "/events/" + params.id + "/budget");
+    },
+
+    setTotal: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const total = Number(formData.get("total"));
+
+        if (total < 0) {
+            return fail(400, { message: "Please enter a total of 0 or more." });
+        }
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { $set: { "budget.total": total } }
+        );
+
+        redirect(303, "/events/" + params.id + "/budget");
+    },
 };

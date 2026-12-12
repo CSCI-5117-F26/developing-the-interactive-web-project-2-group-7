@@ -43,4 +43,42 @@ export const actions = {
 
         redirect(303, "/events/" + params.id + "/guests");
     },
+
+    edit: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+        const name = String(formData.get("name")).trim();
+        const phone = String(formData.get("phone"));
+        const email = String(formData.get("email"));
+        let rsvp: "Waiting" | "Yes" | "No" = "Waiting";
+        if (formData.get("rsvp") === "Yes") {
+            rsvp = "Yes";
+        }
+        if (formData.get("rsvp") === "No") {
+            rsvp = "No";
+        }
+
+        if (name === "") {
+            return fail(400, { message: "Please enter a name." });
+        }
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id, "guests.id": id },
+            { $set: { "guests.$.name": name, "guests.$.phone": phone, "guests.$.email": email, "guests.$.rsvp": rsvp } }
+        );
+
+        redirect(303, "/events/" + params.id + "/guests");
+    },
+
+    delete: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { $pull: { guests: { id: id } } }
+        );
+
+        redirect(303, "/events/" + params.id + "/guests");
+    },
 };

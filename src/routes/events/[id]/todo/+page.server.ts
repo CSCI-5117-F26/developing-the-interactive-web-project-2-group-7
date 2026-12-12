@@ -61,13 +61,34 @@ export const actions = {
         redirect(303, "/events/" + params.id + "/todo");
     },
 
-    edit: async({request, params, locals}) => {
+    edit: async ({ request, params, locals }) => {
         const formData = await request.formData();
         const id = Number(formData.get("id"));
+        const task = String(formData.get("task")).trim();
+        const due = String(formData.get("due"));
+        const notes = String(formData.get("notes"));
+
+        if (task === "") {
+            return fail(400, { message: "Please enter a task." });
+        }
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id, "todos.id": id },
+            { $set: { "todos.$.task": task, "todos.$.due": due, "todos.$.notes": notes } }
+        );
+
+        redirect(303, "/events/" + params.id + "/todo");
     },
 
-    delete: async({request, params, locals}) => {
+    delete: async ({ request, params, locals }) => {
         const formData = await request.formData();
         const id = Number(formData.get("id"));
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { $pull: { todos: { id: id } } }
+        );
+
+        redirect(303, "/events/" + params.id + "/todo");
     },
 };

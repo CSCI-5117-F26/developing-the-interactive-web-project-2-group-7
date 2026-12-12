@@ -1,6 +1,7 @@
 <script>
 	import ToolPageHeader from "#lib/components/ToolPageHeader.svelte";
 	import AddItemDialog from "#lib/components/AddItemDialog.svelte";
+	import EditItemDialog from "#lib/components/EditItemDialog.svelte";
 	import ProgressBar from "#lib/components/ProgressBar.svelte";
 
 	let { data, form } = $props();
@@ -18,7 +19,7 @@
 	<div class="budget-card">
 		<div style="display: flex; justify-content: space-between; align-items: center;">
 			<span style="color: var(--muted-foreground); font-weight: 700;">Total Budget</span>
-			<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">
+			<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;" command="show-modal" commandfor="total-dialog">
 				<i class="fa-solid fa-pen"></i> Edit
 			</button>
 		</div>
@@ -49,15 +50,26 @@
 			<li class="item-row">
 				<span class="item-title" style="flex-grow: 1;">{expense.name}</span>
 				<span>{"$" + expense.amount}</span>
-				<button type="button" class="icon-button" aria-label="Edit expense" style="font-size: 16px;">
-					<i class="fa-solid fa-pen"></i>
-				</button>
+				<EditItemDialog dialogTitle="Edit Expense" fields={expenseFields} item={expense} />
 			</li>
 		{:else}
 			<p class="item-sub">No expenses yet.</p>
 		{/each}
 	</ul>
 </div>
+
+<dialog id="total-dialog" style="margin: auto;">
+	<h4>Total Budget</h4>
+
+	<form method="POST" action="?/setTotal">
+		<input type="number" name="total" step="0.01" min="0" value={data.total} required style="width: 100%; padding: 12px; box-sizing: border-box;" />
+
+		<div class="dialog-buttons">
+			<button type="button" class="pure-button button-cancel" command="close" commandfor="total-dialog">Cancel</button>
+			<button type="submit" class="pure-button button-confirm-dark">Save</button>
+		</div>
+	</form>
+</dialog>
 
 <style>
 	.budget-card {

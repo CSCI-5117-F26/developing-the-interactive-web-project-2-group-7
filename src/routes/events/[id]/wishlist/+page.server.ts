@@ -64,4 +64,39 @@ export const actions = {
 
         redirect(303, "/events/" + params.id + "/wishlist");
     },
+
+    edit: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+        const item = String(formData.get("item")).trim();
+        const quantity = Number(formData.get("quantity"));
+        const link = String(formData.get("link"));
+        const price = Number(formData.get("price"));
+
+        if (item === "") {
+            return fail(400, { message: "Please enter an item." });
+        }
+        if (quantity <= 0) {
+            return fail(400, { message: "Please enter a quantity more than 0." });
+        }
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id, "wishlist.id": id },
+            { $set: { "wishlist.$.item": item, "wishlist.$.quantity": quantity, "wishlist.$.link": link, "wishlist.$.price": price } }
+        );
+
+        redirect(303, "/events/" + params.id + "/wishlist");
+    },
+
+    delete: async ({ request, params, locals }) => {
+        const formData = await request.formData();
+        const id = Number(formData.get("id"));
+
+        await eventsCollection.updateOne(
+            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { $pull: { wishlist: { id: id } } }
+        );
+
+        redirect(303, "/events/" + params.id + "/wishlist");
+    },
 };
