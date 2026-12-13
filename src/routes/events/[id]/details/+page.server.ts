@@ -2,6 +2,7 @@ import type { PageServerLoad } from "./$types";
 import { eventsCollection, summarize } from "#lib/events.server.js";
 import { ObjectId } from "mongodb";
 import { error, redirect } from "@sveltejs/kit";
+import { TOOLS } from "#lib/event-options.js";
 
 export const load: PageServerLoad = async (event) => {
 	const planEvent = await eventsCollection.findOne({
@@ -13,12 +14,15 @@ export const load: PageServerLoad = async (event) => {
 		throw error(404, "Event not found");
 	}
 
+	const tools: string[] = planEvent.tools;
+
 	return {
 		event: summarize(planEvent),
 		wishlistCount: planEvent.wishlist.length,
 		guestCount: planEvent.guests.length,
 		itineraryCount: planEvent.itinerary.length,
 		budgetTotal: planEvent.budget.total,
+		tools: tools,
 	};
 };
 
@@ -31,6 +35,39 @@ export const actions = {
 			{ _id: new ObjectId(params.id), userId: locals.user!.id, "todos.id": id },
 			{ $set: { "todos.$.done": true } }
 		);
+
+		redirect(303, "/events/" + params.id + "/details");
+	},
+
+	addTool: async ({ request, params, locals }) => {
+		const formData = await request.formData();
+
+		for (const tool of TOOLS) {
+			if (tool.value === formData.get("tool")) {
+				const sameTool = await eventsCollection.findOne({ _id: new ObjectId(params.id), userId: locals.user!.id, tools: tool.value });
+				if (sameTool === null) {
+					await eventsCollection.updateOne(
+						{ _id: new ObjectId(params.id), userId: locals.user!.id },
+						{ $push: { tools: tool.value } }
+					);
+				}
+			}
+		}
+
+		redirect(303, "/events/" + params.id + "/details");
+	},
+
+	removeTool: async ({ request, params, locals }) => {
+		const formData = await request.formData();
+
+		for (const tool of TOOLS) {
+			if (tool.value === formData.get("tool")) {
+				await eventsCollection.updateOne(
+					{ _id: new ObjectId(params.id), userId: locals.user!.id },
+					{ $pull: { tools: tool.value } }
+				);
+			}
+		}
 
 		redirect(303, "/events/" + params.id + "/details");
 	},

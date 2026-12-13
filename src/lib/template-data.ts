@@ -43,7 +43,11 @@ export const sampleEvent = {
 	}
 };
 
-export function starterTodos(type: string) {
+export function starterTodos(type: string, tools: string[]) {
+    if (tools.includes("todo") === false) {
+        return [];
+    }
+
     if (type === "Birthday") {
         return [
             { id: 1, task: "Send invites", due: "", notes: "", done: false },

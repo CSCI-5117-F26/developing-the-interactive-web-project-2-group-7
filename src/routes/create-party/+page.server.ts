@@ -52,7 +52,7 @@ export const actions: Actions = {
 			location,
 			description,
 			tools,
-			todos: starterTodos(type),
+			todos: starterTodos(type, tools),
 			wishlist: [],
 			guests: [],
 			itinerary: [],

@@ -82,43 +82,49 @@
 		<p style="color: var(--muted-foreground); font-size: 14px; margin-bottom: 24px;">{shareMessage}</p>
 	{/if}
 
-	<ProgressCard done={data.event.tasksDone} total={data.event.tasksTotal} />
+	{#if data.tools.includes("todo")}
+		<ProgressCard done={data.event.tasksDone} total={data.event.tasksTotal} />
+	{/if}
 
 	<div class="section-header">
 		<h3>Event Tools</h3>
-		<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">Edit tools</button>
+		<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;" command="show-modal" commandfor="tools-dialog">Edit tools</button>
 	</div>
 
 	<div class="tools-grid">
 		{#each tools as tool}
-			<ToolCard title={tool.title} subtitle={tool.subtitle} href={tool.href} icon={tool.icon} />
+			{#if data.tools.includes(tool.href)}
+				<ToolCard title={tool.title} subtitle={tool.subtitle} href={tool.href} icon={tool.icon} />
+			{/if}
 		{/each}
 	</div>
 
-	<div class="next-up">
-		<h3>Next Up</h3>
+	{#if data.tools.includes("todo")}
+		<div class="next-up">
+			<h3>Next Up</h3>
 
-		{#if data.event.nextTask}
-			<div class="task">
-				<form method="POST" action="?/markDone">
-					<input type="hidden" name="id" value={data.event.nextTask.id} />
-					<button type="submit" id="next-task" class="icon-button task-checkbox" style="font-size: 28px;" aria-label="Mark done: {data.event.nextTask.task}">
-						<i class="fa-regular fa-square"></i>
-					</button>
-				</form>
-				<div>
-					<label for="next-task" class="task-name">{data.event.nextTask.task}</label>
-					{#if data.event.nextTask.due}
-						<p class="task-due">Due: {formatMonthDay(data.event.nextTask.due)}</p>
-					{/if}
+			{#if data.event.nextTask}
+				<div class="task">
+					<form method="POST" action="?/markDone">
+						<input type="hidden" name="id" value={data.event.nextTask.id} />
+						<button type="submit" id="next-task" class="icon-button task-checkbox" style="font-size: 28px;" aria-label="Mark done: {data.event.nextTask.task}">
+							<i class="fa-regular fa-square"></i>
+						</button>
+					</form>
+					<div>
+						<label for="next-task" class="task-name">{data.event.nextTask.task}</label>
+						{#if data.event.nextTask.due}
+							<p class="task-due">Due: {formatMonthDay(data.event.nextTask.due)}</p>
+						{/if}
+					</div>
 				</div>
-			</div>
-		{:else if data.event.tasksTotal > 0}
-			<p style="margin-top: 12px; color: var(--muted-foreground);">All tasks done!</p>
-		{:else}
-			<p style="margin-top: 12px; color: var(--muted-foreground);">No tasks yet</p>
-		{/if}
-	</div>
+			{:else if data.event.tasksTotal > 0}
+				<p style="margin-top: 12px; color: var(--muted-foreground);">All tasks done!</p>
+			{:else}
+				<p style="margin-top: 12px; color: var(--muted-foreground);">No tasks yet</p>
+			{/if}
+		</div>
+	{/if}
 
 	<ConfirmDialog
 		bind:this={deleteDialog}
@@ -127,6 +133,41 @@
 		action="?/delete"
 	/>
 </div>
+
+<dialog id="tools-dialog" style="margin: auto; width: 360px;">
+	<h4>Edit tools</h4>
+
+	{#each tools as tool}
+		{#if data.tools.includes(tool.href)}
+			<form method="POST" action="?/removeTool" style="display: flex; justify-content: space-between; align-items: center;">
+				<input type="hidden" name="tool" value={tool.href} />
+				<span>{tool.title}</span>
+				<button type="submit" class="icon-button" aria-label={"Remove " + tool.title} style="font-size: 16px;">
+					<i class="fa-regular fa-trash-can"></i>
+				</button>
+			</form>
+		{/if}
+	{/each}
+
+	{#if data.tools.length < 5}
+		<form method="POST" action="?/addTool" style="display: flex; gap: 8px; margin-top: 16px;">
+			<select name="tool" style="flex-grow: 1;">
+				{#each tools as tool}
+					{#if data.tools.includes(tool.href) === false}
+						<option value={tool.href}>{tool.title}</option>
+					{/if}
+				{/each}
+			</select>
+			<button type="submit" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">Add tool</button>
+		</form>
+	{:else}
+		<p style="margin-top: 16px; color: var(--muted-foreground);">All tools added.</p>
+	{/if}
+
+	<div class="dialog-buttons">
+		<button type="button" class="pure-button button-cancel" command="close" commandfor="tools-dialog">Done</button>
+	</div>
+</dialog>
 
 <style>
 	.content {
