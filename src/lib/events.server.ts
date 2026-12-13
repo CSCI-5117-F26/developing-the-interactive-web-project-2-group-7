@@ -26,7 +26,7 @@ export function summarize(doc: StoredEvent): EventSummary {
 		location: doc.location,
 		tasksDone: todos.length - open.length,
 		tasksTotal: todos.length,
-		nextTask: open[0] ? { task: open[0].task, due: open[0].due } : null
+		nextTask: open[0] ? { id: open[0].id, task: open[0].task, due: open[0].due } : null
 	};
 }
 

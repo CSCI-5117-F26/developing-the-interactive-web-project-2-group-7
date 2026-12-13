@@ -20,6 +20,22 @@
 	function askDelete() {
 		deleteDialog.open();
 	}
+
+	let shareMessage = $state("");
+
+	async function shareInvite() {
+		const shareData = {
+			title: data.event.name,
+			text: "You're invited to " + data.event.name + " on " + formatLongDate(data.event.date) + " at " + formatTime(data.event.time) + ", " + data.event.location + "!",
+		};
+
+		try {
+			await navigator.share(shareData);
+			shareMessage = "Invite shared!";
+		} catch (err) {
+			shareMessage = "Error: " + err;
+		}
+	}
 </script>
 
 <svelte:head>
@@ -57,10 +73,14 @@
 		<button type="button" class="edit-details-button">
 			<i class="fa-solid fa-pen"></i> Edit details
 		</button>
-		<button type="button" class="share-button">
+		<button type="button" class="share-button" onclick={shareInvite}>
 			<i class="fa-solid fa-share-nodes"></i> Share Invite
 		</button>
 	</div>
+
+	{#if shareMessage}
+		<p style="color: var(--muted-foreground); font-size: 14px; margin-bottom: 24px;">{shareMessage}</p>
+	{/if}
 
 	<ProgressCard done={data.event.tasksDone} total={data.event.tasksTotal} />
 
@@ -80,7 +100,12 @@
 
 		{#if data.event.nextTask}
 			<div class="task">
-				<input type="checkbox" id="next-task" class="task-checkbox" />
+				<form method="POST" action="?/markDone">
+					<input type="hidden" name="id" value={data.event.nextTask.id} />
+					<button type="submit" id="next-task" class="icon-button task-checkbox" style="font-size: 28px;" aria-label="Mark done: {data.event.nextTask.task}">
+						<i class="fa-regular fa-square"></i>
+					</button>
+				</form>
 				<div>
 					<label for="next-task" class="task-name">{data.event.nextTask.task}</label>
 					{#if data.event.nextTask.due}

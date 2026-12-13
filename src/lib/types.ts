@@ -1,6 +1,3 @@
-// Shared data shapes for Plan-it. Mirrors src/lib/template-data.ts
-// One MongoDB document per event in the `events` collection; tool data is embedded
-
 export type EventType =
 	| 'Birthday'
 	| 'Wedding'
@@ -51,7 +48,6 @@ export interface Expense {
 	notes: string;
 }
 
-/** An event as stored in MongoDB (`_id` is an ObjectId; `id` below is its string form on the client). */
 export interface PlanEvent {
 	id: string;
 	userId: string; // owner (better-auth user id)
@@ -70,7 +66,6 @@ export interface PlanEvent {
 	createdAt: Date;
 }
 
-/** Lightweight version - sent to list pages (Home, My Events, Calendar). */
 export interface EventSummary {
 	id: string;
 	name: string;
@@ -80,5 +75,5 @@ export interface EventSummary {
 	location: string;
 	tasksDone: number;
 	tasksTotal: number;
-	nextTask: { task: string; due: string } | null;
+	nextTask: { id: number; task: string; due: string } | null;
 }

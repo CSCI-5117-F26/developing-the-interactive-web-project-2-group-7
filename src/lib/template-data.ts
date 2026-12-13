@@ -42,3 +42,67 @@ export const sampleEvent = {
 		]
 	}
 };
+
+export function starterTodos(type: string) {
+    if (type === "Birthday") {
+        return [
+            { id: 1, task: "Send invites", due: "", notes: "", done: false },
+            { id: 2, task: "Order the cake", due: "", notes: "", done: false },
+            { id: 3, task: "Buy decorations", due: "", notes: "", done: false },
+            { id: 4, task: "Plan food and drinks", due: "", notes: "", done: false },
+            { id: 5, task: "Get a gift", due: "", notes: "", done: false },
+        ];
+    }
+
+    if (type === "Wedding") {
+        return [
+            { id: 1, task: "Book the venue", due: "", notes: "", done: false },
+            { id: 2, task: "Send save-the-dates", due: "", notes: "", done: false },
+            { id: 3, task: "Book a photographer", due: "", notes: "", done: false },
+            { id: 4, task: "Choose the menu", due: "", notes: "", done: false },
+            { id: 5, task: "Order flowers", due: "", notes: "", done: false },
+        ];
+    }
+
+    if (type === "Graduation") {
+        return [
+            { id: 1, task: "Send invites", due: "", notes: "", done: false },
+            { id: 2, task: "Book the venue", due: "", notes: "", done: false },
+            { id: 3, task: "Order a cake", due: "", notes: "", done: false },
+            { id: 4, task: "Plan food and drinks", due: "", notes: "", done: false },
+            { id: 5, task: "Make a photo slideshow", due: "", notes: "", done: false },
+        ];
+    }
+
+    if (type === "Baby shower") {
+        return [
+            { id: 1, task: "Send invites", due: "", notes: "", done: false },
+            { id: 2, task: "Set up a gift registry", due: "", notes: "", done: false },
+            { id: 3, task: "Plan games", due: "", notes: "", done: false },
+            { id: 4, task: "Order a cake", due: "", notes: "", done: false },
+            { id: 5, task: "Buy decorations", due: "", notes: "", done: false },
+        ];
+    }
+
+    if (type === "Thanksgiving") {
+        return [
+            { id: 1, task: "Make the guest list", due: "", notes: "", done: false },
+            { id: 2, task: "Plan the menu", due: "", notes: "", done: false },
+            { id: 3, task: "Order the turkey", due: "", notes: "", done: false },
+            { id: 4, task: "Buy groceries", due: "", notes: "", done: false },
+            { id: 5, task: "Set the table", due: "", notes: "", done: false },
+        ];
+    }
+
+    if (type === "Workshop") {
+        return [
+            { id: 1, task: "Book the room", due: "", notes: "", done: false },
+            { id: 2, task: "Make the slides", due: "", notes: "", done: false },
+            { id: 3, task: "Send the sign-up link", due: "", notes: "", done: false },
+            { id: 4, task: "Print handouts", due: "", notes: "", done: false },
+            { id: 5, task: "Test the projector", due: "", notes: "", done: false },
+        ];
+    }
+
+    return [];
+}

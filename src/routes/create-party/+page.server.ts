@@ -1,6 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import { eventsCollection } from '#lib/events.server.js';
 import { EVENT_TYPES, TOOLS } from '#lib/event-options.js';
+import { starterTodos } from '#lib/template-data.js';
 import type { EventType, ToolKey } from '#lib/types.js';
 import type { Actions } from './$types';
 
@@ -51,7 +52,7 @@ export const actions: Actions = {
 			location,
 			description,
 			tools,
-			todos: [],
+			todos: starterTodos(type),
 			wishlist: [],
 			guests: [],
 			itinerary: [],
