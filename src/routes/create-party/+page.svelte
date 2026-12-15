@@ -111,10 +111,10 @@
 				{#if page > 1}
 					<button id="back-button" class="pill-button" type="button" onclick={() => prevpage()}>Back</button>
 				{/if}
-				{#if page < 3}
+				{#if page == 1 || (page == 2 && type == 'Custom')}
 					<button id="next-button" class="pill-button" type="button" onclick={() => nextpage()}>Next</button>
 				{/if}
-				{#if page == 3}
+				{#if page == 3 || (page == 2 && type != 'Custom')}
 					<button id="create-button" class="pill-button" type="submit" disabled={submitting}>
 						{submitting ? 'Creating…' : 'Create Event'}
 					</button>

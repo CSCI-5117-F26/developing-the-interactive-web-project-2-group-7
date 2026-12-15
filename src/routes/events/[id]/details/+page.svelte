@@ -139,13 +139,22 @@
 
 	{#each tools as tool}
 		{#if data.tools.includes(tool.href)}
-			<form method="POST" action="?/removeTool" style="display: flex; justify-content: space-between; align-items: center;">
-				<input type="hidden" name="tool" value={tool.href} />
+			<div style="display: flex; justify-content: space-between; align-items: center;">
 				<span>{tool.title}</span>
-				<button type="submit" class="icon-button" aria-label={"Remove " + tool.title} style="font-size: 16px;">
+				<button type="button" class="icon-button" aria-label={"Remove " + tool.title} style="font-size: 16px;" command="show-modal" commandfor={"remove-" + tool.href}>
 					<i class="fa-regular fa-trash-can"></i>
 				</button>
-			</form>
+			</div>
+
+			<dialog id={"remove-" + tool.href} style="margin: auto;">
+				<h4>Are you sure you want to remove {tool.title}?</h4>
+
+				<form method="POST" action="?/removeTool" class="dialog-buttons">
+					<input type="hidden" name="tool" value={tool.href} />
+					<button type="button" class="pure-button button-cancel" command="close" commandfor={"remove-" + tool.href}>Cancel</button>
+					<button type="submit" class="pure-button button-confirm">Remove</button>
+				</form>
+			</dialog>
 		{/if}
 	{/each}
 
