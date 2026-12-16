@@ -7,7 +7,7 @@ export async function load({ params, locals }) {
         error(404, "event not found");
     }
 
-    const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), userId: locals.user!.id });
+    const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] });
     if (planEvent === null) {
         error(404, "event not found");
     }
@@ -30,7 +30,7 @@ export const actions = {
         }
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
             { $push: { todos: { id: Date.now(), task: task, due: due, notes: notes, done: false } } }
         );
 
@@ -42,7 +42,7 @@ export const actions = {
         const id = Number(formData.get("id"));
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "todos.id": id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "todos.id": id },
             { $set: { "todos.$.done": true } }
         );
 
@@ -54,7 +54,7 @@ export const actions = {
         const id = Number(formData.get("id"));
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "todos.id": id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "todos.id": id },
             { $set: { "todos.$.done": false } }
         );
 
@@ -73,7 +73,7 @@ export const actions = {
         }
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "todos.id": id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "todos.id": id },
             { $set: { "todos.$.task": task, "todos.$.due": due, "todos.$.notes": notes } }
         );
 
@@ -85,7 +85,7 @@ export const actions = {
         const id = Number(formData.get("id"));
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
             { $pull: { todos: { id: id } } }
         );
 

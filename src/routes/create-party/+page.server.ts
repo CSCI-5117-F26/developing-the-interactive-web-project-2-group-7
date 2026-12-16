@@ -49,6 +49,7 @@ export const actions: Actions = {
 
 		const result = await eventsCollection.insertOne({
 			userId: locals.user.id,
+			collaborators: [],
 			name,
 			type,
 			date,

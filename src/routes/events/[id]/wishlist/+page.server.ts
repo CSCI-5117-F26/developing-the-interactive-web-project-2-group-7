@@ -7,7 +7,7 @@ export async function load({ params, locals }) {
         error(404, "event not found");
     }
 
-    const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), userId: locals.user!.id });
+    const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] });
     if (planEvent === null) {
         error(404, "event not found");
     }
@@ -34,7 +34,7 @@ export const actions = {
         }
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
             { $push: { wishlist: { id: Date.now(), item: item, quantity: quantity, link: link, price: price, bought: false } } }
         );
 
@@ -46,7 +46,7 @@ export const actions = {
         const id = Number(formData.get("id"));
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "wishlist.id": id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "wishlist.id": id },
             { $set: { "wishlist.$.bought": true } }
         );
 
@@ -58,7 +58,7 @@ export const actions = {
         const id = Number(formData.get("id"));
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "wishlist.id": id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "wishlist.id": id },
             { $set: { "wishlist.$.bought": false } }
         );
 
@@ -81,7 +81,7 @@ export const actions = {
         }
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "wishlist.id": id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "wishlist.id": id },
             { $set: { "wishlist.$.item": item, "wishlist.$.quantity": quantity, "wishlist.$.link": link, "wishlist.$.price": price } }
         );
 
@@ -93,7 +93,7 @@ export const actions = {
         const id = Number(formData.get("id"));
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
             { $pull: { wishlist: { id: id } } }
         );
 

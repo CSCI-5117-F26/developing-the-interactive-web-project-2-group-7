@@ -7,7 +7,7 @@ export async function load({ params, locals }) {
         error(404, "event not found");
     }
 
-    const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), userId: locals.user!.id });
+    const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] });
     if (planEvent === null) {
         error(404, "event not found");
     }
@@ -33,7 +33,7 @@ export const actions = {
         }
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
             { $push: { itinerary: { id: Date.now(), title: title, time: time, description: description } } }
         );
 
@@ -55,7 +55,7 @@ export const actions = {
         }
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "itinerary.id": id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "itinerary.id": id },
             { $set: { "itinerary.$.title": title, "itinerary.$.time": time, "itinerary.$.description": description } }
         );
 
@@ -67,7 +67,7 @@ export const actions = {
         const id = Number(formData.get("id"));
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
             { $pull: { itinerary: { id: id } } }
         );
 

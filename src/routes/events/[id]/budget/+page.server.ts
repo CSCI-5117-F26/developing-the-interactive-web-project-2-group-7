@@ -7,7 +7,7 @@ export async function load({ params, locals }) {
         error(404, "event not found");
     }
 
-    const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), userId: locals.user!.id });
+    const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] });
     if (planEvent === null) {
         error(404, "event not found");
     }
@@ -40,7 +40,7 @@ export const actions = {
         }
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
             { $push: { "budget.expenses": { id: Date.now(), name: name, amount: amount, notes: notes } } }
         );
 
@@ -62,7 +62,7 @@ export const actions = {
         }
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id, "budget.expenses.id": id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "budget.expenses.id": id },
             { $set: { "budget.expenses.$.name": name, "budget.expenses.$.amount": amount, "budget.expenses.$.notes": notes } }
         );
 
@@ -74,7 +74,7 @@ export const actions = {
         const id = Number(formData.get("id"));
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
             { $pull: { "budget.expenses": { id: id } } }
         );
 
@@ -90,7 +90,7 @@ export const actions = {
         }
 
         await eventsCollection.updateOne(
-            { _id: new ObjectId(params.id), userId: locals.user!.id },
+            { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
             { $set: { "budget.total": total } }
         );
 

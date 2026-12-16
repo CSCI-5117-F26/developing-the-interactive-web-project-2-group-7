@@ -7,7 +7,7 @@ import { TOOLS } from "#lib/event-options.js";
 export const load: PageServerLoad = async (event) => {
 	const planEvent = await eventsCollection.findOne({
 		_id: new ObjectId(event.params.id),
-		userId: event.locals.user!.id,
+		$or: [{ userId: event.locals.user!.id }, { collaborators: event.locals.user!.id }],
 	});
 
 	if (!planEvent) {
@@ -32,7 +32,7 @@ export const actions = {
 		const id = Number(formData.get("id"));
 
 		await eventsCollection.updateOne(
-			{ _id: new ObjectId(params.id), userId: locals.user!.id, "todos.id": id },
+			{ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "todos.id": id },
 			{ $set: { "todos.$.done": true } }
 		);
 
@@ -44,10 +44,10 @@ export const actions = {
 
 		for (const tool of TOOLS) {
 			if (tool.value === formData.get("tool")) {
-				const sameTool = await eventsCollection.findOne({ _id: new ObjectId(params.id), userId: locals.user!.id, tools: tool.value });
+				const sameTool = await eventsCollection.findOne({ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], tools: tool.value });
 				if (sameTool === null) {
 					await eventsCollection.updateOne(
-						{ _id: new ObjectId(params.id), userId: locals.user!.id },
+						{ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
 						{ $push: { tools: tool.value } }
 					);
 				}
@@ -63,7 +63,7 @@ export const actions = {
 		for (const tool of TOOLS) {
 			if (tool.value === formData.get("tool")) {
 				await eventsCollection.updateOne(
-					{ _id: new ObjectId(params.id), userId: locals.user!.id },
+					{ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
 					{ $pull: { tools: tool.value } }
 				);
 			}
