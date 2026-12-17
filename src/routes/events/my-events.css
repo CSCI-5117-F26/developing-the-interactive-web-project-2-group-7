@@ -1,0 +1,274 @@
+.my-events-page {
+	padding: 24px 16px 32px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+/* Header */
+.page-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.back-button {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-left: -10px; 
+	border-radius: 999px;
+	color: var(--foreground);
+	text-decoration: none;
+}
+
+.back-button:hover {
+	background-color: rgb(255 255 255 / 60%);
+}
+
+.page-header h1 {
+	margin: 0;
+	font-size: 26px;
+	font-weight: 700;
+}
+
+/* Tabs */
+.tabs {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	padding: 4px;
+	border-radius: 999px;
+	background-color: rgb(255 255 255 / 65%);
+	box-shadow: 0 3px 12px rgb(35 77 81 / 8%);
+}
+
+.tab {
+	height: 40px;
+	border: none;
+	border-radius: 999px;
+	background: none;
+	color: var(--muted-foreground);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.tab:hover {
+	color: var(--primary);
+}
+
+.tab.active {
+	background-color: var(--primary);
+	color: var(--primary-foreground);
+}
+
+/* Event cards */
+.event-cards {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.event-card {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px;
+	border-radius: var(--radius-lg);
+	background-color: var(--card);
+	box-shadow: 0 3px 12px rgb(35 77 81 / 8%);
+	color: inherit;
+	text-decoration: none;
+	transition:
+		box-shadow 0.15s ease,
+		transform 0.15s ease;
+}
+
+.event-card:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 18px rgb(35 77 81 / 14%);
+}
+
+.card-thumb {
+	flex-shrink: 0;
+	display: grid;
+	place-items: center;
+	width: 60px;
+	height: 60px;
+	border-radius: var(--radius);
+	background-color: var(--secondary);
+	color: var(--primary);
+	font-size: 24px;
+}
+
+.event-card.past .card-thumb {
+	background-color: var(--muted);
+	color: var(--muted-foreground);
+}
+
+.card-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.card-title {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.25;
+	/* wrapping long names at most 2 lines, then "…" */
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+}
+
+.card-date,
+.card-location {
+	font-size: 12px;
+	color: var(--muted-foreground);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.card-location i {
+	margin-right: 4px;
+}
+
+.status {
+	flex-shrink: 0;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background-color: var(--primary);
+	color: var(--primary-foreground);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.status.status-past {
+	background-color: var(--muted);
+	color: var(--muted-foreground);
+}
+
+.card-chevron {
+	flex-shrink: 0;
+	color: var(--muted-foreground);
+	font-size: 14px;
+}
+
+.tab-empty {
+	margin: 0;
+	padding: 24px 16px;
+	border-radius: var(--radius-lg);
+	background-color: rgb(255 255 255 / 60%);
+	color: var(--muted-foreground);
+	text-align: center;
+	font-size: 14px;
+}
+
+/* No events */
+.no-events {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 48px;
+	text-align: center;
+}
+
+.no-events-icon {
+	font-size: 96px;
+	color: var(--primary);
+}
+
+.no-events h2 {
+	margin: 24px 0 8px;
+	font-size: 30px;
+	font-weight: 600;
+}
+
+.no-events p {
+	margin: 0 0 32px;
+	font-size: 17px;
+	color: var(--muted-foreground);
+}
+
+.create-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	max-width: 400px;
+	height: 48px;
+	border-radius: 999px;
+	background-color: var(--primary);
+	color: var(--primary-foreground);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.create-button:hover {
+	filter: brightness(1.08);
+}
+
+@media (max-width: 360px) {
+	.card-chevron {
+		display: none;
+	}
+}
+
+/* Bigger screens */
+@media (min-width: 768px) {
+	.my-events-page {
+		padding: 40px 48px;
+		gap: 24px;
+	}
+
+	.page-header h1 {
+		font-size: 32px;
+	}
+
+	.tabs {
+		max-width: 420px;
+	}
+
+	.event-card {
+		padding: 16px 20px;
+		gap: 18px;
+	}
+
+	.card-title {
+		font-size: 17px;
+	}
+
+	.card-date,
+	.card-location {
+		font-size: 13px;
+	}
+}
+
+/* Wide screens: cards fill the width as a grid (2 or 3) */
+@media (min-width: 1100px) {
+	.event-cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+		gap: 16px;
+	}
+
+	.event-card {
+		height: 100%;
+		box-sizing: border-box;
+	}
+}
