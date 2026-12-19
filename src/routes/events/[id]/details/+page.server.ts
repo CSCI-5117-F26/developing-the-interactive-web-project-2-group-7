@@ -1,8 +1,9 @@
 import type { PageServerLoad } from "./$types";
 import { eventsCollection, summarize } from "#lib/events.server.js";
 import { ObjectId } from "mongodb";
-import { error, redirect } from "@sveltejs/kit";
+import { error, fail, redirect } from "@sveltejs/kit";
 import { TOOLS } from "#lib/event-options.js";
+import { db } from "#lib/mongo.server.js";
 
 export const load: PageServerLoad = async (event) => {
 	const planEvent = await eventsCollection.findOne({
@@ -70,6 +71,25 @@ export const actions = {
 		}
 
 		redirect(303, "/events/" + params.id + "/details");
+	},
+
+	createInvite: async ({ params, locals, url }) => {
+		const planEvent = await eventsCollection.findOne({ _id: new ObjectId(params.id), userId: locals.user!.id });
+		if (planEvent === null) {
+			return fail(403, { message: "Only the owner can add collaborators.", inviteLink: "" });
+		}
+
+		const code = crypto.randomUUID();
+
+		await db.collection("invites").insertOne({
+			code: code,
+			eventId: params.id,
+			createdBy: locals.user!.id,
+			createdAt: new Date(),
+			usedBy: null,
+		});
+
+		return { message: "Send this invitation to one user. The link expires after a week", inviteLink: url.origin + "/join/" + code };
 	},
 
 	delete: async ({ params, locals }) => {

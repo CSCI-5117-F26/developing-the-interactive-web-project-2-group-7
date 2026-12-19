@@ -5,7 +5,7 @@
 	import { formatLongDate, formatMonthDay, formatTime } from "#lib/dates.js";
 	import { eventIcon } from "#lib/event-icons.js";
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	let tools = $derived([
 		{ title: "To-do List", subtitle: data.event.tasksDone + " / " + data.event.tasksTotal + " tasks", href: "todo", icon: "fa-list-check" },
@@ -32,6 +32,25 @@
 		try {
 			await navigator.share(shareData);
 			shareMessage = "Invite shared!";
+		} catch (err) {
+			shareMessage = "Error: " + err;
+		}
+	}
+
+	async function shareLink() {
+		if (form === null) {
+			return;
+		}
+
+		const shareData = {
+			title: "Hi! Help me plan " + data.event.name,
+			text: "Join me in planning " + data.event.name + " on Plan-it:",
+			url: form.inviteLink,
+		};
+
+		try {
+			await navigator.share(shareData);
+			shareMessage = "Link shared!";
 		} catch (err) {
 			shareMessage = "Error: " + err;
 		}
@@ -74,12 +93,33 @@
 			<i class="fa-solid fa-pen"></i> Edit details
 		</button>
 		<button type="button" class="share-button" onclick={shareInvite}>
-			<i class="fa-solid fa-share-nodes"></i> Share Invite
+			<i class="fa-solid fa-share-nodes"></i> Share Event
 		</button>
 	</div>
 
 	{#if shareMessage}
 		<p style="color: var(--muted-foreground); font-size: 14px; margin-bottom: 24px;">{shareMessage}</p>
+	{/if}
+
+	<div class="section-header">
+		<h3>People</h3>
+		<form method="POST" action="?/createInvite">
+			<button type="submit" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">
+				<i class="fa-solid fa-user-plus"></i> Add collaborator
+			</button>
+		</form>
+	</div>
+
+	{#if form}
+		<p style="color: var(--muted-foreground); font-size: 14px; margin-bottom: 8px;">{form.message}</p>
+		{#if form.inviteLink}
+			<div style="display: flex; gap: 8px; margin-bottom: 24px;">
+				<input type="text" readonly value={form.inviteLink} aria-label="Invite link" style="flex-grow: 1; padding: 8px 12px; border-radius: var(--radius);" />
+				<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;" onclick={shareLink}>
+					<i class="fa-solid fa-share-nodes"></i> Share link
+				</button>
+			</div>
+		{/if}
 	{/if}
 
 	{#if data.tools.includes("todo")}
