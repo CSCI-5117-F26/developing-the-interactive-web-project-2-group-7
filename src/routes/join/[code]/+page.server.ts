@@ -51,9 +51,11 @@ export const actions = {
             return fail(400, { message: "This invite link was already used." });
         }
 
+        const line = { at: new Date(), who: locals.user!.name, text: "joined the event" };
+
         await eventsCollection.updateOne(
             { _id: new ObjectId(invite.eventId) },
-            { $addToSet: { collaborators: locals.user!.id } }
+            { $addToSet: { collaborators: locals.user!.id }, $push: { history: line } }
         );
 
         redirect(303, "/events/" + invite.eventId + "/details");

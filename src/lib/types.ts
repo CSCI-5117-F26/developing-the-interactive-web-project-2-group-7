@@ -52,6 +52,7 @@ export interface PlanEvent {
 	id: string;
 	userId: string; // owner (better-auth user id)
 	collaborators?: string[];
+	history?: { at: Date; who: string; text: string }[];
 	name: string;
 	type: EventType;
 	date: string; // 'YYYY-MM-DD'

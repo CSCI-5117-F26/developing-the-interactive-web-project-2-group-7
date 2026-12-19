@@ -39,9 +39,11 @@ export const actions = {
             return fail(400, { message: "Please enter an amount more than 0." });
         }
 
+        const line = { at: new Date(), who: locals.user!.name, text: "added expense '" + name + "' ($" + amount + ")" };
+
         await eventsCollection.updateOne(
             { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
-            { $push: { "budget.expenses": { id: Date.now(), name: name, amount: amount, notes: notes } } }
+            { $push: { "budget.expenses": { id: Date.now(), name: name, amount: amount, notes: notes }, history: line } }
         );
 
         redirect(303, "/events/" + params.id + "/budget");
@@ -61,9 +63,11 @@ export const actions = {
             return fail(400, { message: "Please enter an amount more than 0." });
         }
 
+        const line = { at: new Date(), who: locals.user!.name, text: "edited expense '" + name + "'" };
+
         await eventsCollection.updateOne(
             { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "budget.expenses.id": id },
-            { $set: { "budget.expenses.$.name": name, "budget.expenses.$.amount": amount, "budget.expenses.$.notes": notes } }
+            { $set: { "budget.expenses.$.name": name, "budget.expenses.$.amount": amount, "budget.expenses.$.notes": notes }, $push: { history: line } }
         );
 
         redirect(303, "/events/" + params.id + "/budget");
@@ -72,10 +76,13 @@ export const actions = {
     delete: async ({ request, params, locals }) => {
         const formData = await request.formData();
         const id = Number(formData.get("id"));
+        const name = String(formData.get("name"));
+
+        const line = { at: new Date(), who: locals.user!.name, text: "deleted expense '" + name + "'" };
 
         await eventsCollection.updateOne(
             { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
-            { $pull: { "budget.expenses": { id: id } } }
+            { $pull: { "budget.expenses": { id: id } }, $push: { history: line } }
         );
 
         redirect(303, "/events/" + params.id + "/budget");
@@ -89,9 +96,11 @@ export const actions = {
             return fail(400, { message: "Please enter a total of 0 or more." });
         }
 
+        const line = { at: new Date(), who: locals.user!.name, text: "set the budget total to $" + total };
+
         await eventsCollection.updateOne(
             { _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
-            { $set: { "budget.total": total } }
+            { $set: { "budget.total": total }, $push: { history: line } }
         );
 
         redirect(303, "/events/" + params.id + "/budget");

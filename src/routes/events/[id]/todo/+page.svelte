@@ -33,6 +33,7 @@
 				{#if todo.done}
 					<form method="POST" action="?/markNotDone">
 						<input type="hidden" name="id" value={todo.id} />
+						<input type="hidden" name="task" value={todo.task} />
 						<button class="icon-button" type="submit" aria-label="Mark not done: {todo.task}">
 							<i class="fa-solid fa-square-check"></i>
 						</button>
@@ -40,6 +41,7 @@
 				{:else}
 					<form method="POST" action="?/markDone">
 						<input type="hidden" name="id" value={todo.id} />
+						<input type="hidden" name="task" value={todo.task} />
 						<button class="icon-button" type="submit" aria-label="Mark done: {todo.task}">
 							<i class="fa-regular fa-square"></i>
 						</button>

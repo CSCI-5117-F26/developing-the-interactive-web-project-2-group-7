@@ -33,6 +33,13 @@ export const load: PageServerLoad = async (event) => {
 		}
 	}
 
+	const history: { at: Date; who: string; text: string }[] = [];
+	if (planEvent.history !== undefined) {
+		for (const line of planEvent.history) {
+			history.unshift(line);
+		}
+	}
+
 	return {
 		event: summarize(planEvent),
 		wishlistCount: planEvent.wishlist.length,
@@ -43,6 +50,7 @@ export const load: PageServerLoad = async (event) => {
 		ownerName: ownerName,
 		collaborators: people,
 		isOwner: planEvent.userId === event.locals.user!.id,
+		history: history.slice(0, 10),
 	};
 };
 
@@ -50,10 +58,13 @@ export const actions = {
 	markDone: async ({ request, params, locals }) => {
 		const formData = await request.formData();
 		const id = Number(formData.get("id"));
+		const task = String(formData.get("task"));
+
+		const line = { at: new Date(), who: locals.user!.name, text: "ticked to-do '" + task + "'" };
 
 		await eventsCollection.updateOne(
 			{ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], "todos.id": id },
-			{ $set: { "todos.$.done": true } }
+			{ $set: { "todos.$.done": true }, $push: { history: line } }
 		);
 
 		redirect(303, "/events/" + params.id + "/details");
@@ -66,9 +77,11 @@ export const actions = {
 			if (tool.value === formData.get("tool")) {
 				const sameTool = await eventsCollection.findOne({ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }], tools: tool.value });
 				if (sameTool === null) {
+					const line = { at: new Date(), who: locals.user!.name, text: "added the " + tool.label + " tool" };
+
 					await eventsCollection.updateOne(
 						{ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
-						{ $push: { tools: tool.value } }
+						{ $push: { tools: tool.value, history: line } }
 					);
 				}
 			}
@@ -82,9 +95,11 @@ export const actions = {
 
 		for (const tool of TOOLS) {
 			if (tool.value === formData.get("tool")) {
+				const line = { at: new Date(), who: locals.user!.name, text: "removed the " + tool.label + " tool" };
+
 				await eventsCollection.updateOne(
 					{ _id: new ObjectId(params.id), $or: [{ userId: locals.user!.id }, { collaborators: locals.user!.id }] },
-					{ $pull: { tools: tool.value } }
+					{ $pull: { tools: tool.value }, $push: { history: line } }
 				);
 			}
 		}
@@ -112,9 +127,11 @@ export const actions = {
 	},
 
 	leave: async ({ params, locals }) => {
+		const line = { at: new Date(), who: locals.user!.name, text: "left the event" };
+
 		await eventsCollection.updateOne(
 			{ _id: new ObjectId(params.id) },
-			{ $pull: { collaborators: locals.user!.id } }
+			{ $pull: { collaborators: locals.user!.id }, $push: { history: line } }
 		);
 
 		redirect(303, "/");
@@ -124,9 +141,11 @@ export const actions = {
 		const formData = await request.formData();
 		const person = String(formData.get("person"));
 
+		const line = { at: new Date(), who: locals.user!.name, text: "removed a collaborator" };
+
 		await eventsCollection.updateOne(
 			{ _id: new ObjectId(params.id), userId: locals.user!.id },
-			{ $pull: { collaborators: person } }
+			{ $pull: { collaborators: person }, $push: { history: line } }
 		);
 
 		redirect(303, "/events/" + params.id + "/details");

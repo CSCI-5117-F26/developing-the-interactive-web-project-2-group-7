@@ -33,6 +33,7 @@
 				{#if item.bought}
 					<form method="POST" action="?/markNotBought">
 						<input type="hidden" name="id" value={item.id} />
+						<input type="hidden" name="item" value={item.item} />
 						<button class="icon-button" type="submit" aria-label="Mark not bought: {item.item}">
 							<i class="fa-solid fa-square-check"></i>
 						</button>
@@ -40,6 +41,7 @@
 				{:else}
 					<form method="POST" action="?/markBought">
 						<input type="hidden" name="id" value={item.id} />
+						<input type="hidden" name="item" value={item.item} />
 						<button class="icon-button" type="submit" aria-label="Mark bought: {item.item}">
 							<i class="fa-regular fa-square"></i>
 						</button>

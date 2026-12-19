@@ -67,8 +67,8 @@
 			<i class="fa-solid fa-chevron-left"></i>
 		</a>
 		{#if data.isOwner}
-			<button type="button" class="menu-button" aria-label="More options" onclick={askDelete}>
-				<i class="fa-solid fa-ellipsis"></i>
+			<button type="button" class="menu-button" aria-label="Delete event" onclick={askDelete}>
+				<i class="fa-solid fa-trash-can"></i>
 			</button>
 		{/if}
 	</div>
@@ -186,6 +186,7 @@
 				<div class="task">
 					<form method="POST" action="?/markDone">
 						<input type="hidden" name="id" value={data.event.nextTask.id} />
+						<input type="hidden" name="task" value={data.event.nextTask.task} />
 						<button type="submit" id="next-task" class="icon-button task-checkbox" style="font-size: 28px;" aria-label="Mark done: {data.event.nextTask.task}">
 							<i class="fa-regular fa-square"></i>
 						</button>
@@ -204,6 +205,18 @@
 			{/if}
 		</div>
 	{/if}
+
+	<div class="section-header" style="margin-top: 24px;">
+		<h3>History</h3>
+	</div>
+
+	{#each data.history as line}
+		<p style="font-size: 14px; margin-bottom: 8px;">
+			<b>{line.who}</b> {line.text} <span style="color: var(--muted-foreground);">· {line.at.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" })}</span>
+		</p>
+	{:else}
+		<p style="color: var(--muted-foreground); font-size: 14px;">Nothing yet.</p>
+	{/each}
 
 	<ConfirmDialog
 		bind:this={deleteDialog}
