@@ -2,6 +2,7 @@
 	import ToolCard from "#lib/components/ToolCard.svelte";
 	import ProgressCard from "#lib/components/ProgressCard.svelte";
 	import ConfirmDialog from "#lib/components/ConfirmDialog.svelte";
+	import CollapsibleCard from "#lib/components/CollapsibleCard.svelte";
 	import { formatLongDate, formatMonthDay, formatTime } from "#lib/dates.js";
 	import { eventIcon } from "#lib/event-icons.js";
 
@@ -206,17 +207,17 @@
 		</div>
 	{/if}
 
-	<div class="section-header" style="margin-top: 24px;">
-		<h3>History</h3>
+	<div style="margin-top: 24px;">
+		<CollapsibleCard title="History" icon="fa-clock-rotate-left">
+			{#each data.history as line}
+				<p style="font-size: 14px; margin-bottom: 8px;">
+					<b>{line.who}</b> {line.text} <span style="color: var(--muted-foreground);">· {line.at.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" })}</span>
+				</p>
+			{:else}
+				<p style="color: var(--muted-foreground); font-size: 14px;">Nothing yet.</p>
+			{/each}
+		</CollapsibleCard>
 	</div>
-
-	{#each data.history as line}
-		<p style="font-size: 14px; margin-bottom: 8px;">
-			<b>{line.who}</b> {line.text} <span style="color: var(--muted-foreground);">· {line.at.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" })}</span>
-		</p>
-	{:else}
-		<p style="color: var(--muted-foreground); font-size: 14px;">Nothing yet.</p>
-	{/each}
 
 	<ConfirmDialog
 		bind:this={deleteDialog}
