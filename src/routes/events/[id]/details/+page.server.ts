@@ -17,6 +17,22 @@ export const load: PageServerLoad = async (event) => {
 
 	const tools: string[] = planEvent.tools;
 
+	let ownerName = "";
+	const owner = await db.collection("user").findOne({ _id: new ObjectId(planEvent.userId) });
+	if (owner !== null) {
+		ownerName = owner.name;
+	}
+
+	const people: { id: string; name: string }[] = [];
+	if (planEvent.collaborators !== undefined) {
+		for (const personId of planEvent.collaborators) {
+			const person = await db.collection("user").findOne({ _id: new ObjectId(personId) });
+			if (person !== null) {
+				people.push({ id: personId, name: person.name });
+			}
+		}
+	}
+
 	return {
 		event: summarize(planEvent),
 		wishlistCount: planEvent.wishlist.length,
@@ -24,6 +40,9 @@ export const load: PageServerLoad = async (event) => {
 		itineraryCount: planEvent.itinerary.length,
 		budgetTotal: planEvent.budget.total,
 		tools: tools,
+		ownerName: ownerName,
+		collaborators: people,
+		isOwner: planEvent.userId === event.locals.user!.id,
 	};
 };
 

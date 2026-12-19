@@ -110,6 +110,21 @@
 		</form>
 	</div>
 
+	<div style="margin-bottom: 16px;">
+		<div style="display: flex; align-items: center; gap: 8px; min-height: 36px;">
+			<i class="fa-solid fa-crown" style="color: var(--primary);"></i>
+			<span style="flex-grow: 1;">{data.ownerName} (owner)</span>
+		</div>
+		{#each data.collaborators as person}
+			<div style="display: flex; align-items: center; gap: 8px; min-height: 36px;">
+				<i class="fa-solid fa-user" style="color: var(--muted-foreground);"></i>
+				<span style="flex-grow: 1;">{person.name}</span>
+			</div>
+		{:else}
+			<p style="color: var(--muted-foreground); font-size: 14px; min-height: 36px;">No collaborators yet.</p>
+		{/each}
+	</div>
+
 	{#if form}
 		<p style="color: var(--muted-foreground); font-size: 14px; margin-bottom: 8px;">{form.message}</p>
 		{#if form.inviteLink}
