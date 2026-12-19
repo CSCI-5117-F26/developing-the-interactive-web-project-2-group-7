@@ -66,9 +66,11 @@
 		<a href="/" aria-label="Back" style="color: var(--foreground); font-size: 20px; text-decoration: none;">
 			<i class="fa-solid fa-chevron-left"></i>
 		</a>
-		<button type="button" class="menu-button" aria-label="More options" onclick={askDelete}>
-			<i class="fa-solid fa-ellipsis"></i>
-		</button>
+		{#if data.isOwner}
+			<button type="button" class="menu-button" aria-label="More options" onclick={askDelete}>
+				<i class="fa-solid fa-ellipsis"></i>
+			</button>
+		{/if}
 	</div>
 
 	<div class="event-info">
@@ -103,11 +105,17 @@
 
 	<div class="section-header">
 		<h3>People</h3>
-		<form method="POST" action="?/createInvite">
-			<button type="submit" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">
-				<i class="fa-solid fa-user-plus"></i> Add collaborator
+		{#if data.isOwner}
+			<form method="POST" action="?/createInvite">
+				<button type="submit" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">
+					<i class="fa-solid fa-user-plus"></i> Add collaborator
+				</button>
+			</form>
+		{:else}
+			<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;" command="show-modal" commandfor="leave-dialog">
+				<i class="fa-solid fa-right-from-bracket"></i> Leave event
 			</button>
-		</form>
+		{/if}
 	</div>
 
 	<div style="margin-bottom: 16px;">
@@ -119,6 +127,22 @@
 			<div style="display: flex; align-items: center; gap: 8px; min-height: 36px;">
 				<i class="fa-solid fa-user" style="color: var(--muted-foreground);"></i>
 				<span style="flex-grow: 1;">{person.name}</span>
+				{#if data.isOwner}
+					<button type="button" class="icon-button" aria-label={"Remove " + person.name} style="font-size: 16px;" command="show-modal" commandfor={"remove-person-" + person.id}>
+						<i class="fa-regular fa-trash-can"></i>
+					</button>
+
+					<dialog id={"remove-person-" + person.id} style="margin: auto;">
+						<h4>Remove {person.name}?</h4>
+						<p style="color: var(--muted-foreground);">They won't see this event anymore. Their changes stay.</p>
+
+						<form method="POST" action="?/removeCollaborator" class="dialog-buttons">
+							<input type="hidden" name="person" value={person.id} />
+							<button type="button" class="pure-button button-cancel" command="close" commandfor={"remove-person-" + person.id}>Cancel</button>
+							<button type="submit" class="pure-button button-confirm">Remove</button>
+						</form>
+					</dialog>
+				{/if}
 			</div>
 		{:else}
 			<p style="color: var(--muted-foreground); font-size: 14px; min-height: 36px;">No collaborators yet.</p>
@@ -188,6 +212,16 @@
 		action="?/delete"
 	/>
 </div>
+
+<dialog id="leave-dialog" style="margin: auto;">
+	<h4>Leave this event?</h4>
+	<p style="color: var(--muted-foreground);">You'll need a new invite link to come back.</p>
+
+	<form method="POST" action="?/leave" class="dialog-buttons">
+		<button type="button" class="pure-button button-cancel" command="close" commandfor="leave-dialog">Cancel</button>
+		<button type="submit" class="pure-button button-confirm">Leave</button>
+	</form>
+</dialog>
 
 <dialog id="tools-dialog" style="margin: auto; width: 360px;">
 	<h4>Edit tools</h4>

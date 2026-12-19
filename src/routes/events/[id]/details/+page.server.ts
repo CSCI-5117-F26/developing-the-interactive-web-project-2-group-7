@@ -111,6 +111,27 @@ export const actions = {
 		return { message: "Send this invitation to one user. The link expires after a week", inviteLink: url.origin + "/join/" + code };
 	},
 
+	leave: async ({ params, locals }) => {
+		await eventsCollection.updateOne(
+			{ _id: new ObjectId(params.id) },
+			{ $pull: { collaborators: locals.user!.id } }
+		);
+
+		redirect(303, "/");
+	},
+
+	removeCollaborator: async ({ request, params, locals }) => {
+		const formData = await request.formData();
+		const person = String(formData.get("person"));
+
+		await eventsCollection.updateOne(
+			{ _id: new ObjectId(params.id), userId: locals.user!.id },
+			{ $pull: { collaborators: person } }
+		);
+
+		redirect(303, "/events/" + params.id + "/details");
+	},
+
 	delete: async ({ params, locals }) => {
 		await eventsCollection.deleteOne({ _id: new ObjectId(params.id), userId: locals.user!.id });
 
