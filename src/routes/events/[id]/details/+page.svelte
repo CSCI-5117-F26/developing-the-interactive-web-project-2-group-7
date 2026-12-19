@@ -104,22 +104,7 @@
 		<p style="color: var(--muted-foreground); font-size: 14px; margin-bottom: 24px;">{shareMessage}</p>
 	{/if}
 
-	<div class="section-header">
-		<h3>People</h3>
-		{#if data.isOwner}
-			<form method="POST" action="?/createInvite">
-				<button type="submit" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">
-					<i class="fa-solid fa-user-plus"></i> Add collaborator
-				</button>
-			</form>
-		{:else}
-			<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;" command="show-modal" commandfor="leave-dialog">
-				<i class="fa-solid fa-right-from-bracket"></i> Leave event
-			</button>
-		{/if}
-	</div>
-
-	<div style="margin-bottom: 16px;">
+	<CollapsibleCard title="Organizers" icon="fa-users-gear">
 		<div style="display: flex; align-items: center; gap: 8px; min-height: 36px;">
 			<i class="fa-solid fa-crown" style="color: var(--primary);"></i>
 			<span style="flex-grow: 1;">{data.ownerName} (owner)</span>
@@ -127,7 +112,7 @@
 		{#each data.collaborators as person}
 			<div style="display: flex; align-items: center; gap: 8px; min-height: 36px;">
 				<i class="fa-solid fa-user" style="color: var(--muted-foreground);"></i>
-				<span style="flex-grow: 1;">{person.name}</span>
+				<span style="flex-grow: 1;">{person.name} (collaborator)</span>
 				{#if data.isOwner}
 					<button type="button" class="icon-button" aria-label={"Remove " + person.name} style="font-size: 16px;" command="show-modal" commandfor={"remove-person-" + person.id}>
 						<i class="fa-regular fa-trash-can"></i>
@@ -148,7 +133,21 @@
 		{:else}
 			<p style="color: var(--muted-foreground); font-size: 14px; min-height: 36px;">No collaborators yet.</p>
 		{/each}
-	</div>
+
+		<div style="margin-top: 12px;">
+			{#if data.isOwner}
+				<form method="POST" action="?/createInvite">
+					<button type="submit" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;">
+						<i class="fa-solid fa-user-plus"></i> Add collaborator
+					</button>
+				</form>
+			{:else}
+				<button type="button" class="pill-button" style="padding: 4px 16px; font-size: 14px; cursor: pointer;" command="show-modal" commandfor="leave-dialog">
+					<i class="fa-solid fa-right-from-bracket"></i> Leave event
+				</button>
+			{/if}
+		</div>
+	</CollapsibleCard>
 
 	{#if form}
 		<p style="color: var(--muted-foreground); font-size: 14px; margin-bottom: 8px;">{form.message}</p>
