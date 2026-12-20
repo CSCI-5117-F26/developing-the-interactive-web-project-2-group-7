@@ -92,9 +92,9 @@
 	</div>
 
 	<div style="display: flex; gap: 12px; margin-bottom: 24px;">
-		<button type="button" class="edit-details-button">
+		<a href="edit" class="edit-details-button">
 			<i class="fa-solid fa-pen"></i> Edit details
-		</button>
+		</a>
 		<button type="button" class="share-button" onclick={shareInvite}>
 			<i class="fa-solid fa-share-nodes"></i> Share Event
 		</button>
@@ -350,6 +350,8 @@
 		font-size: 15px;
 		font-weight: 600;
 		cursor: pointer;
+		text-align: center;
+		text-decoration: none;
 	}
 
 	.share-button {
