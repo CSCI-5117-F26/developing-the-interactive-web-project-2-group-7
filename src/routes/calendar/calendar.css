@@ -84,11 +84,21 @@ a.event-card:hover {
     background-color: var(--accent);
 }
 
-@media (max-width: 767px) {
-    .calendar-page {
-        padding: 24px 16px;
-    }
+.event-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    height: 7px;
+}
 
+.event-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+@media (width < 1200px) {
     .calendar-layout {
         display: flex;
         flex-direction: column;
@@ -100,5 +110,15 @@ a.event-card:hover {
     .events {
         width: 100%;
         min-width: 0;
+    }
+
+    .calendar-card {
+        container-type: inline-size;
+    }
+}
+
+@media (width < 768px) {
+    .calendar-page {
+        padding: 24px 16px;
     }
 }

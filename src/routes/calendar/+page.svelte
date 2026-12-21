@@ -4,6 +4,7 @@
     import { Calendar } from '#lib/components/ui/calendar/index.js';
     import { formatTime, formatShortDate, todayString } from '#lib/dates.js';
     import type { PageProps } from './$types';
+    import CalendarDay from '#lib/components/ui/calendar/calendar-day.svelte';
 
     let { data }: PageProps = $props();
     
@@ -25,6 +26,29 @@
     let upcomingEvents = $derived(
         data.events.filter(event => event.date >= todayString())
     );
+
+    function eventsOnDate(date: string) {
+        return data.events.filter(event => event.date === date);
+    }
+
+    function eventColor(type: string) {
+        switch (type.toLowerCase()) {
+            case 'birthday':
+                return '#fcde35';
+            case 'wedding':
+                return '#e7a0b8';
+            case 'graduation':
+                return '#faaa41';
+            case 'baby shower':
+                return '#94f8ff';
+            case 'thanksgiving':
+                return '#ffac47';
+            case 'workshop':
+                return '#aaed95';
+            default:
+                return '#917ee0';
+        }
+    }
 </script>
 
 <div class="calendar-page">
@@ -45,11 +69,24 @@
             <h4 class="section-title">{month}</h4>
             
             <div class="calendar-card">
+                {#snippet customDay({ day, outsideMonth })}
+                    <CalendarDay>
+                        {day.day}
+                        <span class="event-dots">
+                            {#if !outsideMonth}
+                                {#each eventsOnDate(day.toString()).slice(0, 3) as event}
+                                    <span class="event-dot" style:background-color={eventColor(event.type)}></span>
+                                {/each}
+                            {/if}
+                        </span>
+                    </CalendarDay>
+                {/snippet}
                 <Calendar
                     type="single"
                     bind:value
                     bind:placeholder
-                    class="rounded-xl bg-card p-3 w-full [--cell-size:calc((100vw-4rem)/7)] md:p-6 md:[--cell-size:5rem]"
+                    day={customDay}
+                    class="rounded-xl bg-card p-3 w-full [--cell-size:calc((100vw-4rem)/7)] md:max-[1200px]:[--cell-size:calc((100cqw-1.5rem)/7)] min-[1200px]:p-6 min-[1200px]:[--cell-size:5rem]"
                 />
             </div>
 
