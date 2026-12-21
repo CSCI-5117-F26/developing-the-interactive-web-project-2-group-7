@@ -80,6 +80,20 @@
 		box-shadow 0.15s ease;
 }
 
+.dark .next-card {
+	background: linear-gradient(135deg, var(--card), var(--accent));
+	color: var(--card-foreground);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 30%);
+    --progress-track: var(--border);
+	--progress-fill: var(--primary);
+}
+
+.dark .next-card .badge,
+.dark .next-arrow {
+	background-color: var(--primary);
+	color: var(--primary-foreground);
+}
+
 .next-card:hover {
 	transform: translateY(-2px);
 	box-shadow: 0 14px 34px color-mix(in srgb, var(--primary) 38%, transparent);

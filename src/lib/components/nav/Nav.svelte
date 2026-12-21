@@ -52,7 +52,7 @@
             Profile
         </a>
 
-        <button class="theme-button" onclick={toggleTheme}>
+        <button class="nav-link theme-button" onclick={toggleTheme}>
             {#if darkMode}
                 <i class="fa-solid fa-sun" aria-hidden="true"></i>
                 Light Mode

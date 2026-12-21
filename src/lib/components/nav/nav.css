@@ -35,3 +35,11 @@
     background-color: var(--secondary);
     color: var(--primary);
 }
+
+.theme-button {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
