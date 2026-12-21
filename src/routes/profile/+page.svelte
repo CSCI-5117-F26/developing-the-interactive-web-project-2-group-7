@@ -2,6 +2,7 @@
     import type { PageProps } from './$types';
     import ConfirmDialog from "#lib/components/ConfirmDialog.svelte";
 	import { daysUntil } from '#lib/dates.ts';
+	import EditProfilePopup from '#lib/components/EditProfilePopup.svelte';
     let { data }: PageProps = $props();
     const upcoming = $derived(data.events.filter((e) => daysUntil(e.date) >= 0).length);
     const past = $derived(data.events.filter((e) => daysUntil(e.date) < 0).length);
@@ -30,12 +31,12 @@
 <!-- TODO add functionality to profile buttons -->
 <div style="margin:5%;"><h1>Edit profile</h1></div>
 <div class="profile-action-container">
-<button class="profile-action-button">Edit username</button>
-<button class="profile-action-button">Edit email</button>
-<button class="profile-action-button">Edit password</button>
+<EditProfilePopup buttonLabel="Edit username" dialogTitle="Edit username" field={{name: "username", label: "Username"}}/>
+<EditProfilePopup buttonLabel="Edit email" dialogTitle="Edit email" field={{name: "email", label: "Email"}}/>
+<!-- <EditProfilePopup buttonLabel="Edit password" dialogTitle="Edit password" field={{name: "password", label: "Password"}}/> -->
 </div>
 
-<!-- TODO add functionality to log out button -->
+<!-- log out button -->
 <div class="logout-container">
 <button class="pill-button" onclick={askLogout}>Log out</button>
 </div>
