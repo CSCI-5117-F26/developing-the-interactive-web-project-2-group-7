@@ -54,10 +54,10 @@
 
         <button class="nav-link theme-button" onclick={toggleTheme}>
             {#if darkMode}
-                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <i class="fa-solid fa-toggle-on"></i>
                 Light Mode
             {:else}
-                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                <i class="fa-solid fa-toggle-off"></i>
                 Dark Mode
             {/if}
         </button>

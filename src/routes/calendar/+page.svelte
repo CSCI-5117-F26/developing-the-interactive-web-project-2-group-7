@@ -49,7 +49,7 @@
                     type="single"
                     bind:value
                     bind:placeholder
-                    class="rounded-xl bg-card p-6 [--cell-size:5rem]"
+                    class="rounded-xl bg-card p-3 w-full [--cell-size:calc((100vw-4rem)/7)] md:p-6 md:[--cell-size:5rem]"
                 />
             </div>
 

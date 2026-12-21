@@ -83,3 +83,22 @@
 a.event-card:hover {
     background-color: var(--accent);
 }
+
+@media (max-width: 767px) {
+    .calendar-page {
+        padding: 24px 16px;
+    }
+
+    .calendar-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .calendar-top,
+    .calendar-card,
+    .events {
+        width: 100%;
+        min-width: 0;
+    }
+}

@@ -256,3 +256,13 @@ dialog p {
 	font-size: 13px;
 	color: var(--muted-foreground);
 }
+
+@media (max-width: 767px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .page-content {
+        padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+}
