@@ -1,5 +1,5 @@
 <script>
-	let {buttonLabel, dialogTitle, field } = $props();
+	let {buttonLabel, dialogTitle, fields } = $props();
 
 	let dialog;
 
@@ -23,10 +23,12 @@
 	</div>
 
 	<form method="POST" action="?/edit">
-        <label for={field.name} class="field-label">
-            {field.label}
-        </label>
-        <input id={field.name} name={field.name} class="field-box" >
+        {#each fields as field}
+            <label for={field.name} class="field-label">
+                {field.label}
+            </label>
+            <input id={field.name} name={field.name} class="field-box" >
+        {/each}
 		<button type="submit" class="save-button">Save</button>
 	</form>
 </dialog>
