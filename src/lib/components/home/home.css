@@ -261,7 +261,7 @@
 }
 
 /* Create button */
-.create-button {
+.home-page .create-button {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -274,6 +274,7 @@
 	font-weight: 600;
 	text-decoration: none;
 	box-sizing: border-box;
+    align-self: center;
 }
 
 .create-button:hover {

@@ -1,35 +1,25 @@
-.calendar-page {
-    padding: 32px;
-}
-
 .calendar-info {
     margin-bottom: 32px;
 }
 
-.calendar-info h1 {
-    margin: 8px 0;
-    font-size: 30px;
-    font-weight: 700;
-}
-
-.calendar-info p {
-    font-size: 14px;
-    color: var(--muted-foreground);
-}
-
 .calendar-layout {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--page-gap);
 }
 
 .calendar-top {
-    flex-shrink: 0;
+    min-width: 0;
 }
 
 .calendar-card {
-    --cell-size: 5rem;
     padding: 12px;
+    container-type: inline-size;
+}
+
+.calendar-widget {
+    --cell-size: calc((100cqw - 24px) / 7);
 }
 
 .calendar-card, .event-card {
@@ -38,7 +28,6 @@
 }
 
 .events {
-    flex: 1;
     min-width: 0;
 }
 
@@ -100,25 +89,6 @@ a.event-card:hover {
 
 @media (width < 1200px) {
     .calendar-layout {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-    }
-
-    .calendar-top,
-    .calendar-card,
-    .events {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .calendar-card {
-        container-type: inline-size;
-    }
-}
-
-@media (width < 768px) {
-    .calendar-page {
-        padding: 24px 16px;
+        grid-template-columns: 1fr;
     }
 }

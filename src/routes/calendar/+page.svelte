@@ -51,14 +51,14 @@
     }
 </script>
 
-<div class="calendar-page">
+<div class="calendar-page page-container">
 
      <!-- Info display -->
     <div class="calendar-info">
         <header>
             <!-- <p>Hi {data.user?.name ?? 'Guest'}!</p> -->
-            <h1>Calendar</h1>
-            <p>See your upcoming celebrations and events</p>
+            <h1 class="page-title">Calendar</h1>
+            <p class="page-subtitle">See your upcoming celebrations and events</p>
         </header>
     </div>
 
@@ -86,7 +86,7 @@
                     bind:value
                     bind:placeholder
                     day={customDay}
-                    class="rounded-xl bg-card p-3 w-full [--cell-size:calc((100vw-4rem)/7)] md:max-[1200px]:[--cell-size:calc((100cqw-1.5rem)/7)] min-[1200px]:p-6 min-[1200px]:[--cell-size:5rem]"
+                    class="rounded-xl bg-card w-full p-3 calendar-widget"
                 />
             </div>
 
