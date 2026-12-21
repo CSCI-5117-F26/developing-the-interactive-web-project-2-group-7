@@ -171,16 +171,24 @@
 
 	#back-button {
 		background-color: var(--card);
-		border-color: var(--foreground);
+		border-color: var(--border);
 		color: var(--foreground);
 	}
 
 	#next-button,
 	#create-button {
-		color: var(--background);
-		background-color: var(--foreground);
-		border-color: var(--foreground);
+		color: var(--primary-foreground);
+		background-color: var(--primary);
+		border-color: var(--primary);
 	}
+
+    #back-button:hover {
+        background-color: var(--accent);
+    }
+
+    #next-button:hover {
+	filter: brightness(1.08);
+}
 
 	#create-button:disabled {
 		opacity: 0.6;

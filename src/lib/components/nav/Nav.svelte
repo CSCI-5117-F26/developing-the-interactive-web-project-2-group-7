@@ -2,6 +2,20 @@
     import './nav.css';
     import { page } from '$app/state';
     import '@fortawesome/fontawesome-free/css/all.min.css';
+    import { onMount } from 'svelte';
+
+    let darkMode = $state(false);
+
+    onMount(() => {
+        darkMode = localStorage.getItem('theme') === 'dark';
+        document.documentElement.classList.toggle('dark', darkMode);
+    });
+
+    function toggleTheme() {
+        darkMode = !darkMode;
+        document.documentElement.classList.toggle('dark', darkMode);
+        localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+    }
 </script>
 
 <nav class="navigation">
@@ -37,5 +51,15 @@
             <i class="fa-regular fa-user"></i>
             Profile
         </a>
+
+        <button class="theme-button" onclick={toggleTheme}>
+            {#if darkMode}
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                Light Mode
+            {:else}
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                Dark Mode
+            {/if}
+        </button>
     </div>
 </nav>

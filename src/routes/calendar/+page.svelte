@@ -58,7 +58,7 @@
         <!-- Events display -->
         <section class="events">
             
-            <h4 class="section-title">YOUR EVENTS</h4>
+            <h4 class="section-title">EVENTS TODAY</h4>
             {#each selectedEvents as event}
                 <a class="event-card" href="/events/{event.id}/details">
                     <div class="event-info">
