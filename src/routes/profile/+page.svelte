@@ -1,6 +1,7 @@
 <script lang="ts">
     import type { PageProps } from './$types';
     import ConfirmDialog from "#lib/components/ConfirmDialog.svelte";
+    import NotificationSettings from "#lib/components/NotificationSettings.svelte";
     let { data }: PageProps = $props();
     let upcoming = $state(0)
     let past = $state(0)
@@ -34,6 +35,9 @@
 <button class="profile-action-button">Edit email</button>
 <button class="profile-action-button">Edit password</button>
 </div>
+
+<!-- Should I change it to nav?? -->
+<NotificationSettings />
 
 <!-- TODO add functionality to log out button -->
 <div class="logout-container">
