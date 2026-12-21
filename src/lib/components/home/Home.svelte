@@ -28,12 +28,12 @@
 	}
 </script>
 
-<div class="home-page">
+<div class="home-page page-container">
 	<header class="home-header">
 		<div>
 			<p class="home-brand"><i class="fa-solid fa-earth-americas"></i> Plan-it</p>
-			<h1>Hi {firstName}!</h1>
-			<p class="home-tagline">Plan, organize, and have a stress-free event</p>
+			<h1 class="page-title">Hi {firstName}!</h1>
+			<p class="home-tagline page-subtitle">Plan, organize, and have a stress-free event</p>
 		</div>
 		<!-- Temoporary logout for testing-->
 		<button class="home-logout" aria-label="Log out" title="Log out" onclick={askLogout}>
