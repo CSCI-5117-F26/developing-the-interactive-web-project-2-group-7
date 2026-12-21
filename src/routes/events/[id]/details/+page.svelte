@@ -31,8 +31,13 @@
 		};
 
 		try {
-			await navigator.share(shareData);
-			shareMessage = "Invite shared!";
+			if (navigator.share === undefined) {
+				await navigator.clipboard.writeText(shareData.text);
+				shareMessage = "Invite copied! Paste it anywhere to share it.";
+			} else {
+				await navigator.share(shareData);
+				shareMessage = "Invite shared!";
+			}
 		} catch (err) {
 			shareMessage = "Error: " + err;
 		}
@@ -50,8 +55,13 @@
 		};
 
 		try {
-			await navigator.share(shareData);
-			shareMessage = "Link shared!";
+			if (navigator.share === undefined) {
+				await navigator.clipboard.writeText(form.inviteLink);
+				shareMessage = "Link copied! Paste it anywhere to share it.";
+			} else {
+				await navigator.share(shareData);
+				shareMessage = "Link shared!";
+			}
 		} catch (err) {
 			shareMessage = "Error: " + err;
 		}
