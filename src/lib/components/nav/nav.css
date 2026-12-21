@@ -2,7 +2,7 @@
     width: 250px;
     flex-shrink: 0;
     padding: 25px;
-    background-color: rgb(255 255 255 / 50%);
+    background-color: color-mix(in srgb, var(--card) 50%, transparent);
     backdrop-filter: blur(10px);
 }
 
@@ -34,4 +34,57 @@
 .nav-link.active {
     background-color: var(--secondary);
     color: var(--primary);
+}
+
+.theme-button {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+@media (max-width: 767px) {
+    .navigation {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 8px;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
+        box-sizing: border-box;
+        z-index: 100;
+        background-color: color-mix(in srgb, var(--card) 90%, transparent);
+        border-top: 1px solid var(--border);
+    }
+
+    .app-name {
+        display: none;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 4px;
+    }
+
+    .nav-link {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 4px;
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .nav-link i {
+        font-size: 18px;
+    }
+
+    .theme-button {
+        width: auto;
+    }
 }

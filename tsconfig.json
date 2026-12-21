@@ -10,5 +10,6 @@
 		"eslint.config.js",
 		"prettier.config.js",
 		"drizzle.config.ts"
-	]
+	],
+	"exclude": ["src/service-worker"]
 }

@@ -32,7 +32,7 @@ export function summarize(doc: StoredEvent): EventSummary {
 
 function findUserEvents(userId: string) {
 	return eventsCollection
-		.find({ userId }, { projection: SUMMARY_FIELDS })
+		.find({ $or: [{ userId: userId }, { collaborators: userId }] }, { projection: SUMMARY_FIELDS })
 		.sort({ date: 1, time: 1 })
 		.toArray() as Promise<StoredEvent[]>;
 }

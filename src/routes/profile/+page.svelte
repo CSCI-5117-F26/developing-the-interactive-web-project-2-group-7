@@ -3,6 +3,7 @@
     import ConfirmDialog from "#lib/components/ConfirmDialog.svelte";
 	import { daysUntil } from '#lib/dates.ts';
 	import EditProfilePopup from '#lib/components/EditProfilePopup.svelte';
+    import NotificationSettings from "#lib/components/NotificationSettings.svelte";
     let { data }: PageProps = $props();
     const upcoming = $derived(data.events.filter((e) => daysUntil(e.date) >= 0).length);
     const past = $derived(data.events.filter((e) => daysUntil(e.date) < 0).length);
@@ -36,7 +37,10 @@
 <!-- <EditProfilePopup buttonLabel="Edit password" dialogTitle="Edit password" field={{name: "password", label: "Password"}}/> -->
 </div>
 
-<!-- log out button -->
+<!-- Should I change it to nav?? -->
+<NotificationSettings />
+
+<!-- TODO add functionality to log out button -->
 <div class="logout-container">
 <button class="pill-button" onclick={askLogout}>Log out</button>
 </div>

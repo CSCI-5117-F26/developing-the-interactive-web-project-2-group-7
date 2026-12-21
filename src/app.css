@@ -22,7 +22,32 @@
     --input: #d5e4e5; /* Borders around form fields */
     --ring: #427f9b; /* Highlight outlines */
     --radius: 0.75rem; /* Border radius (round corners) */
+    --gradient-end: #3d8c88; /* Gradient color */
 }
+
+/* Dark mode colors */
+.dark {
+    --background: #09090f;
+    --foreground: #eeeef8;
+    --card: #191a2e;
+    --card-foreground: #eeeef8;
+    --popover: #191a2e;
+    --popover-foreground: #eeeef8;
+    --primary: #a99ae8;
+    --primary-foreground: #191a2e;
+    --secondary: #25243d;
+    --secondary-foreground: #eeeef8;
+    --muted: #222235;
+    --muted-foreground: #b1b0c8;
+    --accent: #302b49;
+    --accent-foreground: #c9bdf5;
+    --destructive: #f87171;
+    --border: #35354d;
+    --input: #35354d;
+    --ring: #a99ae8;
+    --gradient-end: #7161b5;
+}
+
 /* Generated from shadecn */
 @theme inline {
     --font-sans: 'Figtree Variable', sans-serif;
@@ -58,10 +83,11 @@ body {
 
 /* Button styling */
 .pill-button {
-	background-color: white;
-	border: 1px solid #3b3b3b;
+	background-color: var(--card);
+	border: 1px solid var(--border);
 	border-radius: 30px;
 	font-weight: 600;
+    color: var(--card-foreground);
 }
 
 /* Popup window */
@@ -152,6 +178,12 @@ dialog p {
         linear-gradient(120deg, #e0f3df, #c7e8e5, #b9d4f6);
 }
 
+.dark .app-layout {
+    background:
+        url('/dark_landscape.png') bottom center / cover no-repeat,
+        #000000;
+}
+
 /* Fill space, content shrink */
 .page-content {
     flex: 1;
@@ -223,4 +255,14 @@ dialog p {
 	display: block;
 	font-size: 13px;
 	color: var(--muted-foreground);
+}
+
+@media (max-width: 767px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .page-content {
+        padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
 }

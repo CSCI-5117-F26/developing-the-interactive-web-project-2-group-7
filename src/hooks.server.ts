@@ -20,9 +20,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 
 	const path = event.url.pathname;
-	const isAuthApi = path.startsWith('/api/auth');
+	// /api/ routes check access (401 instead of a redirect)
+	const isApi = path.startsWith('/api/');
 
-	if (!building && !isAuthApi) {
+	if (!building && !isApi) {
 		if (!session && !PUBLIC_PATHS.includes(path)) {
 			redirect(303, `/login?redirectTo=${encodeURIComponent(path + event.url.search)}`);
 		}

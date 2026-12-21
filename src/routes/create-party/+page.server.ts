@@ -1,7 +1,7 @@
 import { error, fail } from '@sveltejs/kit';
 import { eventsCollection } from '#lib/events.server.js';
 import { EVENT_TYPES, TOOLS } from '#lib/event-options.js';
-import { starterTodos } from '#lib/template-data.js';
+import { starterTodos, starterTools } from '#lib/template-data.js';
 import type { EventType, ToolKey } from '#lib/types.js';
 import type { Actions } from './$types';
 
@@ -21,7 +21,7 @@ export const actions: Actions = {
 		const date = text('date');
 		const time = text('time');
 		const location = text('location');
-		const tools = form
+		let tools = form
 			.getAll('tools')
 			.map(String)
 			.filter((t): t is ToolKey => TOOLS.some((tool) => tool.value === t));
@@ -43,8 +43,13 @@ export const actions: Actions = {
 			return fail(400, { step: 2, message: 'Description is too long (up to 1000 characters).' });
 		}
 
+		if (type !== 'Custom') {
+			tools = starterTools(type);
+		}
+
 		const result = await eventsCollection.insertOne({
 			userId: locals.user.id,
+			collaborators: [],
 			name,
 			type,
 			date,

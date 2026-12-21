@@ -111,10 +111,10 @@
 				{#if page > 1}
 					<button id="back-button" class="pill-button" type="button" onclick={() => prevpage()}>Back</button>
 				{/if}
-				{#if page < 3}
+				{#if page == 1 || (page == 2 && type == 'Custom')}
 					<button id="next-button" class="pill-button" type="button" onclick={() => nextpage()}>Next</button>
 				{/if}
-				{#if page == 3}
+				{#if page == 3 || (page == 2 && type != 'Custom')}
 					<button id="create-button" class="pill-button" type="submit" disabled={submitting}>
 						{submitting ? 'Creating…' : 'Create Event'}
 					</button>
@@ -171,16 +171,24 @@
 
 	#back-button {
 		background-color: var(--card);
-		border-color: var(--foreground);
+		border-color: var(--border);
 		color: var(--foreground);
 	}
 
 	#next-button,
 	#create-button {
-		color: var(--background);
-		background-color: var(--foreground);
-		border-color: var(--foreground);
+		color: var(--primary-foreground);
+		background-color: var(--primary);
+		border-color: var(--primary);
 	}
+
+    #back-button:hover {
+        background-color: var(--accent);
+    }
+
+    #next-button:hover {
+	filter: brightness(1.08);
+}
 
 	#create-button:disabled {
 		opacity: 0.6;

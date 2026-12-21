@@ -1,3 +1,5 @@
+import type { ToolKey } from "#lib/types.js";
+
 export const sampleEvent = {
 	id: 'alex-birthday',
 	name: "Alex's birthday party",
@@ -106,6 +108,34 @@ export function starterTodos(type: string, tools: string[]) {
             { id: 4, task: "Print handouts", due: "", notes: "", done: false },
             { id: 5, task: "Test the projector", due: "", notes: "", done: false },
         ];
+    }
+
+    return [];
+}
+// starter tool not all event has every tools
+export function starterTools(type: string): ToolKey[] {
+    if (type === "Birthday") {
+        return ["todo", "wishlist", "guests", "itinerary", "budget"];
+    }
+
+    if (type === "Wedding") {
+        return ["todo", "wishlist", "guests", "itinerary", "budget"];
+    }
+
+    if (type === "Graduation") {
+        return ["todo", "guests", "itinerary", "budget"];
+    }
+
+    if (type === "Baby shower") {
+        return ["todo", "wishlist", "guests", "budget"];
+    }
+
+    if (type === "Thanksgiving") {
+        return ["todo", "guests", "itinerary", "budget"];
+    }
+
+    if (type === "Workshop") {
+        return ["todo", "guests", "itinerary", "budget"];
     }
 
     return [];
