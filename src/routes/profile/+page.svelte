@@ -1,10 +1,12 @@
 <script lang="ts">
     import type { PageProps } from './$types';
     import ConfirmDialog from "#lib/components/ConfirmDialog.svelte";
+	import { daysUntil } from '#lib/dates.ts';
+	import EditProfilePopup from '#lib/components/EditProfilePopup.svelte';
     import NotificationSettings from "#lib/components/NotificationSettings.svelte";
     let { data }: PageProps = $props();
-    let upcoming = $state(0)
-    let past = $state(0)
+    const upcoming = $derived(data.events.filter((e) => daysUntil(e.date) >= 0).length);
+    const past = $derived(data.events.filter((e) => daysUntil(e.date) < 0).length);
 
     let logoutDialog;
 
@@ -17,23 +19,22 @@
 	<title>Profile · Plan-it</title>
 </svelte:head>
 
-<!-- TODO display user's name and email -->
+<!-- display user's name and email -->
 <div class="profile-container">
-<p>Username</p>
-<p>Email</p>
-<!-- <p>{data.user}</p> -->
+<h1>{data.user.name}</h1>
+<h1>{data.user.email}</h1>
 </div>
 
-<!-- TODO add functionality to event buttons -->
+
 <div class="event-count-container"><h1>{upcoming}</h1>Upcoming Events</div>
 <div class="event-count-container"><h1>{past}</h1>Past Events</div>
 
 <!-- TODO add functionality to profile buttons -->
-<div style="margin:5%;">Edit profile</div>
+<div style="margin:5%;"><h1>Edit profile</h1></div>
 <div class="profile-action-container">
-<button class="profile-action-button">Edit username</button>
-<button class="profile-action-button">Edit email</button>
-<button class="profile-action-button">Edit password</button>
+<EditProfilePopup buttonLabel="Edit username" dialogTitle="Edit username" field={{name: "username", label: "Username"}}/>
+<EditProfilePopup buttonLabel="Edit email" dialogTitle="Edit email" field={{name: "email", label: "Email"}}/>
+<!-- <EditProfilePopup buttonLabel="Edit password" dialogTitle="Edit password" field={{name: "password", label: "Password"}}/> -->
 </div>
 
 <!-- Should I change it to nav?? -->
