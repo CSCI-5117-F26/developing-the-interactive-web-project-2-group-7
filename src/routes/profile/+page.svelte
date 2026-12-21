@@ -25,11 +25,11 @@
 <h1>{data.user.email}</h1>
 </div>
 
-
+<div class="event-count-div">
 <div class="event-count-container"><h1>{upcoming}</h1>Upcoming Events</div>
 <div class="event-count-container"><h1>{past}</h1>Past Events</div>
+</div>
 
-<!-- TODO add functionality to profile buttons -->
 <div style="margin:5%;"><h1>Edit profile</h1></div>
 <div class="profile-action-container">
 <EditProfilePopup buttonLabel="Edit username" dialogTitle="Edit username" field={{name: "username", label: "Username"}}/>
@@ -40,7 +40,7 @@
 <!-- Should I change it to nav?? -->
 <NotificationSettings />
 
-<!-- TODO add functionality to log out button -->
+<!-- log out button -->
 <div class="logout-container">
 <button class="pill-button" onclick={askLogout}>Log out</button>
 </div>
@@ -57,15 +57,24 @@
     .profile-container {
         /* background-color: var(--background); */
         margin:5%;
-        padding:10%;
+        padding-top:5%;
         border-radius: var(--radius);
+    }
+
+    .event-count-div {
+        margin: 5%;
+        display: flex;
+        gap: 10%;
+        justify-content: center;
     }
 
     .event-count-container {
         background-color: var(--background);
-        margin:5%;
-        padding:10%;
+        flex: 1;
+        padding:5%;
         border-radius: var(--radius);
+        text-align: center;
+        max-width: 30%;
     }
 
     .profile-action-container {
@@ -74,16 +83,9 @@
         display: block;
     }
 
-    .profile-action-button {
-        display:block;
-        padding:min(10%, 10px);
-        border-color: var(--border);
-        border-width: 1px;
-        width: 100%;
-        text-align: left;
-    }
     .logout-container {
         justify-content: center;
+        margin-bottom: 5%;
     }
 
     .pill-button {
