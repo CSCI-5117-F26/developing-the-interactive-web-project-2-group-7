@@ -59,7 +59,7 @@
 	<title>Create Event · Plan-it</title>
 </svelte:head>
 
-<div class="create-page">
+<div class="create-page page-container">
 	<div class="back-button-container">
 		<button class="event-back-button" type="button" aria-label="Back to Home" onclick={() => goto('/')}>
 			<i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Create Event
@@ -125,14 +125,6 @@
 </div>
 
 <style>
-	/* matching home page width */
-	.create-page {
-		max-width: 900px;
-		margin: 0 auto;
-		padding: 24px 16px 32px;
-		box-sizing: border-box;
-	}
-
 	.back-button-container {
 		display: flex;
 	}
@@ -182,13 +174,20 @@
 		border-color: var(--primary);
 	}
 
+    #next-button:only-child {
+        width: 100%;
+        max-width: 400px;
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+
     #back-button:hover {
         background-color: var(--accent);
     }
 
     #next-button:hover {
-	filter: brightness(1.08);
-}
+        filter: brightness(1.08);
+    }
 
 	#create-button:disabled {
 		opacity: 0.6;
@@ -202,11 +201,5 @@
 		background-color: rgb(220 38 38 / 10%);
 		color: var(--destructive);
 		font-size: 14px;
-	}
-
-	@media (min-width: 768px) {
-		.create-page {
-			padding: 40px 48px;
-		}
 	}
 </style>
