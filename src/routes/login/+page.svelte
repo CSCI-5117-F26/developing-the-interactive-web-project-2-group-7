@@ -19,7 +19,18 @@
 	});
 
 	// better-auth sends users back here with ?error=... if Google sign-in failed
-	const googleError = $derived(page.url.searchParams.has('error'));
+	const googleError = $derived.by(() => {
+		const code = page.url.searchParams.get('error');
+		if (!code) return '';
+		if (code === 'account_not_linked') {
+			return 'This email already has a Plan-it account. Sign in with your password instead.';
+		}
+		if (code === 'access_denied') return 'Google sign-in was cancelled.';
+		return "Google sign-in didn't work. Please try again.";
+	});
+
+	// After "Forgot password" -> new password saved
+	const passwordReset = $derived(page.url.searchParams.has('reset'));
 </script>
 
 <svelte:head>
@@ -46,7 +57,9 @@
 			{#if form?.message}
 				<p class="auth-error" role="alert">{form.message}</p>
 			{:else if googleError}
-				<p class="auth-error" role="alert">Google sign-in didn't work. Please try again.</p>
+				<p class="auth-error" role="alert">{googleError}</p>
+			{:else if passwordReset}
+				<p class="auth-success" role="status">Password updated! Sign in with your new password.</p>
 			{/if}
 
 			<div class="auth-field">
@@ -66,6 +79,10 @@
 			</div>
 
 			<PasswordField autocomplete="current-password" invalid={!!form?.message} />
+
+			{#if data.emailEnabled}
+				<a class="auth-forgot" href="/forgot-password">Forgot password?</a>
+			{/if}
 
 			<button class="auth-button" disabled={submitting}>
 				{submitting ? 'Signing in…' : 'Sign In'}

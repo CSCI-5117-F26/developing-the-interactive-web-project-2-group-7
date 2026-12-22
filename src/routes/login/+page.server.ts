@@ -1,10 +1,11 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { APIError } from 'better-auth/api';
 import { auth, googleEnabled } from '#lib/auth.server.js';
+import { emailEnabled } from '#lib/email.server.js';
 import type { Actions, PageServerLoad } from './$types';
 
-// Show "Continue with Google" only when the Google keys are set
-export const load: PageServerLoad = () => ({ googleEnabled });
+// Show "Continue with Google" / "Forgot password?" only when their keys are set
+export const load: PageServerLoad = () => ({ googleEnabled, emailEnabled });
 
 // Only allow same-site relative paths
 function safeRedirect(target: string | null): string {
