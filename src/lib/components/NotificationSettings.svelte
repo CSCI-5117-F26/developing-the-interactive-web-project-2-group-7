@@ -47,13 +47,10 @@
 		try {
 			const reg = await registration();
 			const sub = await reg.pushManager.getSubscription();
-			if (sub) {
-				// Resave in case this browser was last used by another account 
-				await saveOnServer(sub).catch(() => {});
-				status = 'on';
-			} else {
-				status = 'off';
-			}
+			// "On" only if the server has this browser saved for THIS account
+			const res = sub ? await fetch(`/api/push?endpoint=${encodeURIComponent(sub.endpoint)}`) : null;
+			const { on } = res?.ok ? await res.json() : { on: false };
+			status = on ? 'on' : 'off';
 		} catch {
 			// no push service available 
 			status = 'unsupported';

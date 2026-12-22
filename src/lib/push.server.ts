@@ -20,6 +20,12 @@ export interface PushMessage {
 
 export const subscriptionsCollection = db.collection<PushSubscriptionDoc>('pushSubscriptions');
 
+// Cookie that remembers which subscription belongs to this browser -> logout removes it
+export const PUSH_COOKIE = 'push_endpoint';
+
+// If a device is offline-> push service keeps the message this time only
+const ONE_DAY = 60 * 60 * 24;
+
 export const pushConfigured = Boolean(PUBLIC_VAPID_KEY && VAPID_PRIVATE_KEY && VAPID_SUBJECT);
 
 if (pushConfigured) {
@@ -27,7 +33,11 @@ if (pushConfigured) {
 }
 
 // Sends to every device the user turned notifications on 
-export async function sendToUser(userId: string, message: PushMessage): Promise<number> {
+export async function sendToUser(
+	userId: string,
+	message: PushMessage,
+	expiresInSeconds = ONE_DAY
+): Promise<number> {
 	if (!pushConfigured) return 0;
 
 	const subs = await subscriptionsCollection.find({ userId }).toArray();
@@ -38,7 +48,8 @@ export async function sendToUser(userId: string, message: PushMessage): Promise<
 			try {
 				await sendNotification(
 					{ endpoint: sub.endpoint, keys: sub.keys },
-					JSON.stringify(message)
+					JSON.stringify(message),
+					{ TTL: expiresInSeconds }
 				);
 				sent++;
 			} catch (err) {
