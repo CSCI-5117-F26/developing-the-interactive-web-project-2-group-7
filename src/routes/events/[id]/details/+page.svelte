@@ -349,6 +349,7 @@
 		margin-bottom: 8px;
 		font-size: 22px;
 		font-weight: 600;
+        overflow-wrap: anywhere;
 	}
 
 	.event-detail {

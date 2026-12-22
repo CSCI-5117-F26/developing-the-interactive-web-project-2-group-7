@@ -40,9 +40,9 @@
             case 'graduation':
                 return '#faaa41';
             case 'baby shower':
-                return '#94f8ff';
+                return '#5fe4ed';
             case 'thanksgiving':
-                return '#ffac47';
+                return '#ff9721';
             case 'workshop':
                 return '#aaed95';
             default:
