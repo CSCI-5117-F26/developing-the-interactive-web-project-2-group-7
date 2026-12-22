@@ -39,7 +39,11 @@
 				shareMessage = "Invite shared!";
 			}
 		} catch (err) {
-			shareMessage = "Error: " + err;
+			if (String(err).includes("AbortError")) {
+				shareMessage = "";
+			} else {
+				shareMessage = "Error: " + err;
+			}
 		}
 	}
 
@@ -63,7 +67,11 @@
 				shareMessage = "Link shared!";
 			}
 		} catch (err) {
-			shareMessage = "Error: " + err;
+			if (String(err).includes("AbortError")) {
+				shareMessage = "";
+			} else {
+				shareMessage = "Error: " + err;
+			}
 		}
 	}
 </script>
