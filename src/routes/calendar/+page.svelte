@@ -27,6 +27,8 @@
         data.events.filter(event => event.date >= todayString())
     );
 
+    let showAllUpcoming = $state(false);
+
     function eventsOnDate(date: string) {
         return data.events.filter(event => event.date === date);
     }
@@ -113,7 +115,7 @@
 
             <div class="upcoming">
                 <h4 class="section-title">UPCOMING DATES</h4>
-                {#each upcomingEvents as event}
+                {#each upcomingEvents.slice(0, 5) as event}
                     <a class="event-card" href="/events/{event.id}/details">
                         <div class="event-info">
                             <h3>{event.name}</h3>
@@ -126,6 +128,12 @@
                         <p> No upcoming events. </p>
                     </div>
                 {/each}
+
+                {#if upcomingEvents.length > 5}
+                    <a class="view-more-button" href="/events">
+                        View more
+                    </a>
+                {/if}
             </div>
 
         </section>

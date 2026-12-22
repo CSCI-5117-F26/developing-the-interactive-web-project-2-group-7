@@ -95,6 +95,21 @@ a.event-card:hover {
     border-radius: 50%;
 }
 
+.view-more-button {
+    display: block;
+    padding: 1px;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.view-more-button:hover {
+    text-decoration: underline;
+}
+
 @media (width < 1200px) {
     .calendar-layout {
         grid-template-columns: 1fr;
