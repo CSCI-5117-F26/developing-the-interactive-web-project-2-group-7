@@ -28,10 +28,18 @@
 
 		<div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
 			<span class="item-sub">Spent: {"$" + data.spent.toFixed(2)}</span>
-			<span class="item-sub">Remaining: {"$" + (data.total - data.spent).toFixed(2)}</span>
+			{#if data.spent > data.total}
+				<span class="item-sub" style="color: var(--destructive);">Over budget: {"$" + (data.spent - data.total).toFixed(2)}</span>
+			{:else}
+				<span class="item-sub">Remaining: {"$" + (data.total - data.spent).toFixed(2)}</span>
+			{/if}
 		</div>
 
-		<ProgressBar done={data.spent} total={data.total} label="Budget spent" />
+		{#if data.spent > data.total}
+			<ProgressBar done={data.spent} total={data.total} label="Budget spent" --progress-fill="var(--destructive)" />
+		{:else}
+			<ProgressBar done={data.spent} total={data.total} label="Budget spent" />
+		{/if}
 	</div>
 
 	<AddItemDialog

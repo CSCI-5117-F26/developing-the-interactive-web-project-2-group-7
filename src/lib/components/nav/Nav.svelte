@@ -43,7 +43,7 @@
         <a href="/create-party" class="nav-link"
             class:active={page.url.pathname === '/create-party'}>
             <i class="fa-regular fa-square-plus"></i>
-            Create Party
+            Create Event
         </a>
 
         <a href="/profile" class="nav-link"

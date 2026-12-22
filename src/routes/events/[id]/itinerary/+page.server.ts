@@ -1,6 +1,16 @@
 import { error, fail, redirect } from "@sveltejs/kit";
 import { ObjectId } from "mongodb";
 import { eventsCollection } from "#lib/events.server.js";
+import type { ItineraryItem } from "#lib/types.js";
+
+function byTime(a: ItineraryItem, b: ItineraryItem) {
+    if (a.time < b.time) {
+        return -1;
+    } else if (a.time > b.time) {
+        return 1;
+    }
+    return 0;
+}
 
 export async function load({ params, locals }) {
     if (ObjectId.isValid(params.id) === false) {
@@ -14,7 +24,7 @@ export async function load({ params, locals }) {
 
     return {
         eventName: planEvent.name,
-        itinerary: planEvent.itinerary,
+        itinerary: planEvent.itinerary.sort(byTime),
     };
 }
 
