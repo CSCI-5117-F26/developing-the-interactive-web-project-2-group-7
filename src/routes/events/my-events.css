@@ -1,16 +1,7 @@
 .my-events-page {
-	padding: 24px 16px 32px;
-	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
-	gap: 20px;
-}
-
-/* Header */
-.page-header {
-	display: flex;
-	align-items: center;
-	gap: 8px;
+	gap: var(--page-gap);
 }
 
 .back-button {
@@ -28,10 +19,11 @@
 	background-color: color-mix(in srgb, var(--card) 60%, transparent);
 }
 
-.page-header h1 {
-	margin: 0;
-	font-size: 26px;
-	font-weight: 700;
+.my-events-page .page-header {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 8px;
 }
 
 /* Tabs */
@@ -231,15 +223,6 @@
 
 /* Bigger screens */
 @media (min-width: 768px) {
-	.my-events-page {
-		padding: 40px 48px;
-		gap: 24px;
-	}
-
-	.page-header h1 {
-		font-size: 32px;
-	}
-
 	.tabs {
 		max-width: 420px;
 	}
@@ -263,7 +246,7 @@
 @media (min-width: 1100px) {
 	.event-cards {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
 		gap: 16px;
 	}
 

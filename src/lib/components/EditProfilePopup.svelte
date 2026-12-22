@@ -34,11 +34,14 @@
 <style>
 	.profile-action-button {
         display:block;
-        padding:min(10%, 10px);
-        border-color: var(--border);
-        border-width: 1px;
+        padding:20px;
         width: 100%;
         text-align: left;
+        cursor:pointer;
+    }
+
+    .profile-action-button:hover {
+        background-color:var(--accent);
     }
 
 	h3 {
