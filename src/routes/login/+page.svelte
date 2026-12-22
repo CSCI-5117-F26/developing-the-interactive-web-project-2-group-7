@@ -3,13 +3,23 @@
 	import { page } from '$app/state';
 	import '#lib/components/auth/auth.css';
 	import PasswordField from '#lib/components/auth/PasswordField.svelte';
+	import GoogleButton from '#lib/components/auth/GoogleButton.svelte';
 	import type { PageProps } from './$types';
 
-	let { form }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 	let submitting = $state(false);
 
 	// Keep ?redirectTo= ,users land where they were headed after logging in
 	const signupHref = $derived(`/signup${page.url.search}`);
+
+	// only same-site paths
+	const redirectTo = $derived.by(() => {
+		const target = page.url.searchParams.get('redirectTo');
+		return target && target.startsWith('/') && !target.startsWith('//') ? target : '/';
+	});
+
+	// better-auth sends users back here with ?error=... if Google sign-in failed
+	const googleError = $derived(page.url.searchParams.has('error'));
 </script>
 
 <svelte:head>
@@ -35,6 +45,8 @@
 		>
 			{#if form?.message}
 				<p class="auth-error" role="alert">{form.message}</p>
+			{:else if googleError}
+				<p class="auth-error" role="alert">Google sign-in didn't work. Please try again.</p>
 			{/if}
 
 			<div class="auth-field">
@@ -59,6 +71,10 @@
 				{submitting ? 'Signing in…' : 'Sign In'}
 			</button>
 		</form>
+
+		{#if data.googleEnabled}
+			<GoogleButton callbackURL={redirectTo} />
+		{/if}
 
 		<p class="auth-switch">
 			Don't have an account yet?
