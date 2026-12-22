@@ -18,6 +18,7 @@ export const googleEnabled = Boolean(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET);
 
 export const auth = betterAuth({
   secret: BETTER_AUTH_SECRET,
+  // Amelia should change this vercel- BETTER_AUTH_URL shouldn't end with a /
   // drop a trailing "/" (".../" + "/api/auth" would make every login request 404)
   baseURL: BETTER_AUTH_URL.replace(/\/+$/, ''),
 

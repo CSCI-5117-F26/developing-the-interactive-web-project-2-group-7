@@ -2,7 +2,6 @@
 	import '../app.css';
 	import '@fortawesome/fontawesome-free/css/all.min.css';
 
-	// import DemoLinks from './demo/DemoLinks.svelte';
 	// import favicon from '#lib/assets/favicon.svg';
 	import favicon from '#lib/assets/image.png';
 	import Nav from '#lib/components/nav/Nav.svelte';
@@ -26,4 +25,3 @@
 		{@render children()}
 	</main>
 </div>
-<!-- <DemoLinks /> -->
