@@ -130,53 +130,65 @@
 </script>
 
 <section class="notifications" aria-labelledby="notifications-title">
-	<div class="notifications-row">
-		<div>
-			<h2 id="notifications-title"><i class="fa-solid fa-bell" aria-hidden="true"></i> Notifications</h2>
-			<p class="hint">
-				{#if status === 'checking'}
-					Checking…
-				{:else if status === 'on'}
-					On for this device. Reminders the day before and a week before events, and when tasks are due.
-				{:else if status === 'off'}
-					Get reminders before your events and when tasks are due.
-				{:else if status === 'denied'}
-					Notifications are blocked. Allow them for this site in your browser settings.
-				{:else if status === 'ios-install'}
-					On iPhone, tap Share, then "Add to Home Screen", and open Plan-it from there.
-				{:else if status === 'unsupported'}
-					This browser doesn't support notifications.
-				{:else}
-					Notifications aren't available right now.
-				{/if}
-			</p>
+	<h2 id="notifications-title" class="section-title">Notifications</h2>
+
+	<div class="notifications-card">
+		<div class="notifications-row">
+			<h3><i class="fa-solid fa-bell" aria-hidden="true"></i> Reminders</h3>
+
+			{#if status === 'off'}
+				<button class="pill-button on" type="button" onclick={turnOn} disabled={busy}>Turn on</button>
+			{:else if status === 'on'}
+				<button class="pill-button off" type="button" onclick={turnOff} disabled={busy}>Turn off</button>
+			{/if}
 		</div>
 
-		{#if status === 'off'}
-			<button class="pill-button on" type="button" onclick={turnOn} disabled={busy}>Turn on</button>
-		{:else if status === 'on'}
-			<button class="pill-button off" type="button" onclick={turnOff} disabled={busy}>Turn off</button>
+		<p class="hint">
+			{#if status === 'checking'}
+				Checking…
+			{:else if status === 'on'}
+				On for this device. You'll get reminders a week before, the day before, and on the day of your events, plus to-dos due that day.
+			{:else if status === 'off'}
+				Get reminders before your events and when to-dos are due.
+			{:else if status === 'denied'}
+				Notifications are blocked. Allow them for this site in your browser settings.
+			{:else if status === 'ios-install'}
+				On iPhone, tap Share, then "Add to Home Screen", and open Plan-it from there.
+			{:else if status === 'unsupported'}
+				This browser doesn't support notifications.
+			{:else}
+				Notifications aren't available right now.
+			{/if}
+		</p>
+
+		<!-- testing -->
+		{#if status === 'on'}
+			<button class="test-button" type="button" onclick={sendTest} disabled={busy}>
+				Send test notification
+			</button>
+		{/if}
+
+		{#if message}
+			<p class="message" role="status">{message}</p>
 		{/if}
 	</div>
-
-	<!-- testing -->
-	{#if status === 'on'}
-		<button class="test-button" type="button" onclick={sendTest} disabled={busy}>
-			Send test notification
-		</button>
-	{/if}
-
-	{#if message}
-		<p class="message" role="status">{message}</p>
-	{/if}
 </section>
 
 <style>
 	.notifications {
-		margin: 5%;
-		padding: 16px;
+		display: flex;
+		flex-direction: column;
+		gap: var(--page-gap);
+	}
+	.section-title {
+		margin: 0;
+		font-size: var(--section-title-size);
+		font-weight: 700;
+	}
+	.notifications-card {
+		padding: 20px;
 		border-radius: var(--radius);
-		background-color: var(--background);
+		background-color: var(--card);
 	}
 	.notifications-row {
 		display: flex;
@@ -184,16 +196,16 @@
 		justify-content: space-between;
 		gap: 16px;
 	}
-	h2 {
+	h3 {
 		margin: 0;
 		font-size: 18px;
-		font-weight: 700;
+		font-weight: 600;
 	}
-	h2 i {
+	h3 i {
 		color: var(--primary);
 	}
 	.hint {
-		margin: 4px 0 0;
+		margin: 8px 0 0;
 		color: var(--muted-foreground);
 		font-size: 14px;
 	}
