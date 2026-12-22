@@ -1,6 +1,7 @@
 import { sendNotification, setVapidDetails } from 'web-push';
 import { PUBLIC_VAPID_KEY } from '$app/env/public';
 import { VAPID_PRIVATE_KEY, VAPID_SUBJECT } from '$app/env/private';
+import { dev } from '$app/env';
 import { db } from './mongo.server';
 
 // One document per browser or device that turned notifications on
@@ -8,8 +9,13 @@ export interface PushSubscriptionDoc {
 	userId: string;
 	endpoint: string;
 	keys: { p256dh: string; auth: string };
+	//localhost and Vercel share the database-> each should only send to same
+	site?: Site;
 	createdAt: Date;
 }
+
+export type Site = 'local' | 'live';
+export const SITE: Site = dev ? 'local' : 'live';
 
 export interface PushMessage {
 	title: string;
@@ -40,7 +46,9 @@ export async function sendToUser(
 ): Promise<number> {
 	if (!pushConfigured) return 0;
 
-	const subs = await subscriptionsCollection.find({ userId }).toArray();
+	// Live also sends to older subscriptions saved before we tagged them 
+	const siteFilter = SITE === 'live' ? { site: { $ne: 'local' as const } } : { site: SITE };
+	const subs = await subscriptionsCollection.find({ userId, ...siteFilter }).toArray();
 	let sent = 0;
 
 	await Promise.all(

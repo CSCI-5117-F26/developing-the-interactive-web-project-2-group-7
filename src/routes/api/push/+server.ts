@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { PUSH_COOKIE, subscriptionsCollection } from '#lib/push.server.js';
+import { PUSH_COOKIE, SITE, subscriptionsCollection } from '#lib/push.server.js';
 
 const COOKIE_OPTIONS = { path: '/', httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 } as const;
 
@@ -9,9 +9,14 @@ export const GET: RequestHandler = async ({ url, locals, cookies }) => {
 	if (!locals.user) error(401, 'Please log in');
 
 	const endpoint = url.searchParams.get('endpoint') ?? '';
-	const found = await subscriptionsCollection.countDocuments({ endpoint, userId: locals.user.id });
-	if (found > 0) cookies.set(PUSH_COOKIE, endpoint, COOKIE_OPTIONS);
-	return json({ on: found > 0 });
+	// Tags older subscriptions with this site
+	const found = await subscriptionsCollection.updateOne(
+		{ endpoint, userId: locals.user.id },
+		{ $set: { site: SITE } }
+	);
+	const on = found.matchedCount > 0;
+	if (on) cookies.set(PUSH_COOKIE, endpoint, COOKIE_OPTIONS);
+	return json({ on });
 };
 
 // Turn notifications on for this browser
@@ -34,7 +39,7 @@ export const POST: RequestHandler = async ({ request, locals, cookies }) => {
 	await subscriptionsCollection.updateOne(
 		{ endpoint },
 		{
-			$set: { userId: locals.user.id, keys: { p256dh: keys.p256dh, auth: keys.auth } },
+			$set: { userId: locals.user.id, keys: { p256dh: keys.p256dh, auth: keys.auth }, site: SITE },
 			$setOnInsert: { createdAt: new Date() }
 		},
 		{ upsert: true }
