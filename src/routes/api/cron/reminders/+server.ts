@@ -26,7 +26,7 @@ export const GET: RequestHandler = async ({ request }) => {
 
 	const events = await eventsCollection
 		.find(
-			{ $or: [{ date: { $in: [tomorrow, nextWeek] } }, { todos: { $elemMatch: { due: today, done: false } } }] },
+			{ $or: [{ date: { $in: [today, tomorrow, nextWeek] } },{ todos: { $elemMatch: { due: today, done: false } } }] },
 			{ projection: { name: 1, date: 1, userId: 1, collaborators: 1, todos: 1 } }
 		)
 		.toArray();
@@ -39,7 +39,9 @@ export const GET: RequestHandler = async ({ request }) => {
 		const url = `/events/${event._id.toHexString()}/details`;
 		const messages: PushMessage[] = [];
 
-		if (event.date === tomorrow) {
+		if (event.date === today) {
+			messages.push({ title: `${event.name} is today!`, body: 'Have a great time 🎉', url });
+		} else if (event.date === tomorrow) {
 			messages.push({ title: `${event.name} is tomorrow!`, body: 'Check your to-do list before the big day.', url });
 		} else if (event.date === nextWeek) {
 			messages.push({ title: `${event.name} is in one week`, body: 'A good time to check on your plans.', url });

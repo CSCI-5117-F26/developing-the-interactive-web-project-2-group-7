@@ -23,7 +23,8 @@ self.addEventListener('push', (event) => {
 		self.registration.showNotification(data.title ?? 'Plan-it', {
 			body: data.body ?? '',
 			icon: '/icons/icon-192.png',
-			badge: '/icons/icon-192.png',
+			// it was not looking good in android mobile, should check in iphone
+			badge: '/icons/badge.png',
 			data: { url: data.url ?? '/' }
 		})
 	);

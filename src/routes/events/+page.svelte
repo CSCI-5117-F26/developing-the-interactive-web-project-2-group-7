@@ -26,12 +26,12 @@
 	<title>My Events · Plan-it</title>
 </svelte:head>
 
-<div class="my-events-page">
+<div class="my-events-page page-container">
 	<header class="page-header">
 		<a class="back-button" href="/" aria-label="Back to Home">
 			<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
 		</a>
-		<h1>My Events</h1>
+		<h1 class="page-title">My Events</h1>
 	</header>
 
 	{#if data.events.length === 0}

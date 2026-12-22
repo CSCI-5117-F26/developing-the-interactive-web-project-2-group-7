@@ -5,9 +5,9 @@ import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { auth } from '#lib/auth.server.js';
 
 // logged-out visitor can see only these pages
-const PUBLIC_PATHS = ['/', '/login', '/signup'];
+const PUBLIC_PATHS = ['/', '/login', '/signup', '/privacy', '/forgot-password', '/reset-password'];
 // logged-in user go straight to the app
-const AUTH_PAGES = ['/login', '/signup'];
+const AUTH_PAGES = ['/login', '/signup', '/forgot-password'];
 
 // Runs on every request to the server
 export const handle: Handle = async ({ event, resolve }) => {

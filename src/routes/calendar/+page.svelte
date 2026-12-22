@@ -27,6 +27,8 @@
         data.events.filter(event => event.date >= todayString())
     );
 
+    let showAllUpcoming = $state(false);
+
     function eventsOnDate(date: string) {
         return data.events.filter(event => event.date === date);
     }
@@ -40,9 +42,9 @@
             case 'graduation':
                 return '#faaa41';
             case 'baby shower':
-                return '#94f8ff';
+                return '#5fe4ed';
             case 'thanksgiving':
-                return '#ffac47';
+                return '#ff9721';
             case 'workshop':
                 return '#aaed95';
             default:
@@ -51,14 +53,14 @@
     }
 </script>
 
-<div class="calendar-page">
+<div class="calendar-page page-container">
 
      <!-- Info display -->
     <div class="calendar-info">
         <header>
             <!-- <p>Hi {data.user?.name ?? 'Guest'}!</p> -->
-            <h1>Calendar</h1>
-            <p>See your upcoming celebrations and events</p>
+            <h1 class="page-title">Calendar</h1>
+            <p class="page-subtitle">See your upcoming celebrations and events</p>
         </header>
     </div>
 
@@ -86,7 +88,7 @@
                     bind:value
                     bind:placeholder
                     day={customDay}
-                    class="rounded-xl bg-card p-3 w-full [--cell-size:calc((100vw-4rem)/7)] md:max-[1200px]:[--cell-size:calc((100cqw-1.5rem)/7)] min-[1200px]:p-6 min-[1200px]:[--cell-size:5rem]"
+                    class="rounded-xl bg-card w-full p-3 calendar-widget"
                 />
             </div>
 
@@ -113,7 +115,7 @@
 
             <div class="upcoming">
                 <h4 class="section-title">UPCOMING DATES</h4>
-                {#each upcomingEvents as event}
+                {#each upcomingEvents.slice(0, 5) as event}
                     <a class="event-card" href="/events/{event.id}/details">
                         <div class="event-info">
                             <h3>{event.name}</h3>
@@ -126,6 +128,12 @@
                         <p> No upcoming events. </p>
                     </div>
                 {/each}
+
+                {#if upcomingEvents.length > 5}
+                    <a class="view-more-button" href="/events">
+                        View more
+                    </a>
+                {/if}
             </div>
 
         </section>

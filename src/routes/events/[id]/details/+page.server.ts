@@ -6,6 +6,10 @@ import { TOOLS } from "#lib/event-options.js";
 import { db } from "#lib/mongo.server.js";
 
 export const load: PageServerLoad = async (event) => {
+	if (ObjectId.isValid(event.params.id) === false) {
+		error(404, "Event not found");
+	}
+
 	const planEvent = await eventsCollection.findOne({
 		_id: new ObjectId(event.params.id),
 		$or: [{ userId: event.locals.user!.id }, { collaborators: event.locals.user!.id }],
