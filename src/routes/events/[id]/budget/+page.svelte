@@ -24,11 +24,11 @@
 			</button>
 		</div>
 
-		<p style="margin: 8px 0; font-size: 24px;">{"$" + data.total}</p>
+		<p style="margin: 8px 0; font-size: 24px;">{"$" + data.total.toFixed(2)}</p>
 
 		<div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-			<span class="item-sub">Spent: {"$" + data.spent}</span>
-			<span class="item-sub">Remaining: {"$" + (data.total - data.spent)}</span>
+			<span class="item-sub">Spent: {"$" + data.spent.toFixed(2)}</span>
+			<span class="item-sub">Remaining: {"$" + (data.total - data.spent).toFixed(2)}</span>
 		</div>
 
 		<ProgressBar done={data.spent} total={data.total} label="Budget spent" />
@@ -49,7 +49,7 @@
 		{#each data.expenses as expense (expense.id)}
 			<li class="item-row">
 				<span class="item-title" style="flex-grow: 1;">{expense.name}</span>
-				<span>{"$" + expense.amount}</span>
+				<span>{"$" + expense.amount.toFixed(2)}</span>
 				<EditItemDialog dialogTitle="Edit Expense" fields={expenseFields} item={expense} />
 			</li>
 		{:else}
