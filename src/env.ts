@@ -10,5 +10,7 @@ export const variables = defineEnvVars( {
     PUBLIC_VAPID_KEY: { public: true, schema: optional, description: 'Web push public key' },
     VAPID_PRIVATE_KEY: { schema: optional, description: 'Web push private key' },
     VAPID_SUBJECT: { schema: optional, description: 'Contact URL or mailto: sent to push services' },
-    CRON_SECRET: { schema: optional, description: 'Vercel sends this as a Bearer token to cron routes' }
+    CRON_SECRET: { schema: optional, description: 'Vercel sends this as a Bearer token to cron routes' },
+    GOOGLE_CLIENT_ID: { schema: optional, description: 'Google OAuth client ID' },
+    GOOGLE_CLIENT_SECRET: { schema: optional, description: 'Google OAuth client secret' }
 })

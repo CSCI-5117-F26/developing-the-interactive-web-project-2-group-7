@@ -2,9 +2,10 @@
 	import { enhance } from '$app/forms';
 	import '#lib/components/auth/auth.css';
 	import PasswordField from '#lib/components/auth/PasswordField.svelte';
+	import GoogleButton from '#lib/components/auth/GoogleButton.svelte';
 	import type { PageProps } from './$types';
 
-	let { form }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 	let submitting = $state(false);
 </script>
 
@@ -70,6 +71,10 @@
 				{submitting ? 'Creating account…' : 'Sign Up'}
 			</button>
 		</form>
+
+		{#if data.googleEnabled}
+			<GoogleButton />
+		{/if}
 
 		<p class="auth-switch">
 			Already have an account?
