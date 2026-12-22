@@ -52,7 +52,7 @@
 					<span class="item-sub">Qty: {item.quantity}</span>
 				</div>
 				{#if item.price}
-					<span style="font-weight: 700;">{"$" + item.price}</span>
+					<span style="font-weight: 700;">{"$" + item.price.toFixed(2)}</span>
 				{/if}
 				<EditItemDialog dialogTitle="Edit Wishlist Item" fields={itemFields} item={item} />
 			</li>
