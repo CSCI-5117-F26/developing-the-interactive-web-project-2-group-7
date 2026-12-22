@@ -9,7 +9,7 @@
 		{ label: "Item", name: "item", type: "text", optional: false },
 		{ label: "Quantity", name: "quantity", type: "number", optional: false },
 		{ label: "Link", name: "link", type: "url", optional: true },
-		{ label: "Price", name: "price", type: "number", step: "0.01", optional: true }
+		{ label: "Price", name: "price", type: "number", step: "0.01", prefix: "$", optional: true }
 	];
 </script>
 

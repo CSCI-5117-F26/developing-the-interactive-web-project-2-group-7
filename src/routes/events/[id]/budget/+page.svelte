@@ -8,7 +8,7 @@
 
 	let expenseFields = [
 		{ label: "Expense name", name: "name", type: "text", optional: false },
-		{ label: "Amount ($)", name: "amount", type: "number", step: "0.01", optional: false },
+		{ label: "Amount", name: "amount", type: "number", step: "0.01", prefix: "$", optional: false },
 		{ label: "Notes", name: "notes", type: "textarea", optional: true }
 	];
 </script>
@@ -62,7 +62,10 @@
 	<h4>Total Budget</h4>
 
 	<form method="POST" action="?/setTotal">
-		<input type="number" name="total" step="0.01" min="0" value={data.total} required style="width: 100%; padding: 12px; box-sizing: border-box;" />
+		<div style="display: flex; align-items: center; gap: 8px;">
+			<span style="font-weight: 700;">$</span>
+			<input type="number" name="total" step="0.01" min="0" value={data.total} required style="width: 100%; padding: 12px; box-sizing: border-box;" />
+		</div>
 
 		<div class="dialog-buttons">
 			<button type="button" class="pure-button button-cancel" command="close" commandfor="total-dialog">Cancel</button>

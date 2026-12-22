@@ -49,6 +49,11 @@
 						<label for={field.name + "-" + option}>{option}</label>
 					{/each}
 				</div>
+			{:else if field.prefix}
+				<div class="prefix-row">
+					<span style="font-weight: 700;">{field.prefix}</span>
+					<input type={field.type} id={field.name} name={field.name} step={field.step} class="field-box" required={!field.optional} />
+				</div>
 			{:else}
 				<input type={field.type} id={field.name} name={field.name} step={field.step} class="field-box" required={!field.optional} />
 			{/if}
@@ -106,6 +111,17 @@
 		border-radius: var(--radius);
 		box-sizing: border-box;
 		font-size: 16px;
+	}
+
+	.prefix-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 16px;
+	}
+
+	.prefix-row .field-box {
+		margin-bottom: 0;
 	}
 
 	textarea {
