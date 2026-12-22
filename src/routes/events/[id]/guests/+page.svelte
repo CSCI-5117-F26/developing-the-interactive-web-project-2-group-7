@@ -13,7 +13,7 @@
 	];
 </script>
 
-<div class="tool-page">
+<div class="tool-page"  style="margin-top: 20px;">
 	<ToolPageHeader title="Guest List" eventName={data.eventName} />
 
 	<AddItemDialog

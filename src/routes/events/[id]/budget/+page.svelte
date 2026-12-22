@@ -13,7 +13,7 @@
 	];
 </script>
 
-<div class="tool-page">
+<div class="tool-page"  style="margin-top: 20px;">
 	<ToolPageHeader title="Budget Tracker" eventName={data.eventName} />
 
 	<div class="budget-card">

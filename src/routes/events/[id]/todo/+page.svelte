@@ -13,7 +13,7 @@
 	];
 </script>
 
-<div class="tool-page">
+<div class="tool-page"  style="margin-top: 20px;">
 	<ToolPageHeader title="To-do List" eventName={data.eventName} />
 
 	<AddItemDialog
