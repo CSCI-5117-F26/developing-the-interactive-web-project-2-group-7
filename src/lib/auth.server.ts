@@ -18,7 +18,8 @@ export const googleEnabled = Boolean(GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET);
 
 export const auth = betterAuth({
   secret: BETTER_AUTH_SECRET,
-  baseURL: BETTER_AUTH_URL,
+  // drop a trailing "/" (".../" + "/api/auth" would make every login request 404)
+  baseURL: BETTER_AUTH_URL.replace(/\/+$/, ''),
 
   user: {
     changeEmail: {
