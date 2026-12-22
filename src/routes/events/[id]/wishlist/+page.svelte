@@ -9,7 +9,7 @@
 		{ label: "Item", name: "item", type: "text", optional: false },
 		{ label: "Quantity", name: "quantity", type: "number", optional: false },
 		{ label: "Link", name: "link", type: "url", optional: true },
-		{ label: "Price", name: "price", type: "number", step: "0.01", optional: true }
+		{ label: "Price", name: "price", type: "number", step: "0.01", prefix: "$", optional: true }
 	];
 </script>
 
@@ -52,7 +52,7 @@
 					<span class="item-sub">Qty: {item.quantity}</span>
 				</div>
 				{#if item.price}
-					<span style="font-weight: 700;">{"$" + item.price}</span>
+					<span style="font-weight: 700;">{"$" + item.price.toFixed(2)}</span>
 				{/if}
 				<EditItemDialog dialogTitle="Edit Wishlist Item" fields={itemFields} item={item} />
 			</li>

@@ -34,9 +34,9 @@
 
 <div><h1 class="profile-section-title">Edit profile</h1></div>
 <div class="profile-action-container">
-<EditProfilePopup buttonLabel="Edit username" dialogTitle="Edit username" field={{name: "username", label: "Username"}}/>
-<EditProfilePopup buttonLabel="Edit email" dialogTitle="Edit email" field={{name: "email", label: "Email"}}/>
-<!-- <EditProfilePopup buttonLabel="Edit password" dialogTitle="Edit password" field={{name: "password", label: "Password"}}/> -->
+<EditProfilePopup buttonLabel="Edit username" dialogTitle="Edit username" fields={[{name: "username", label: "Username"}]}/>
+<EditProfilePopup buttonLabel="Edit email" dialogTitle="Edit email" fields={[{name: "email", label: "Email"}]}/>
+<EditProfilePopup buttonLabel="Edit password" dialogTitle="Edit password" fields={[{name: "currentPassword", label: "Current Password"}, {name: "password", label: "New Password"}]}/>
 </div>
 
 <!-- Should I change it to nav?? -->

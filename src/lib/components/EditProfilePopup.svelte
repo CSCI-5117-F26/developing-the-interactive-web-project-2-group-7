@@ -1,5 +1,6 @@
 <script>
-	let {buttonLabel, dialogTitle, field } = $props();
+    import { enhance } from '$app/forms';
+	let {buttonLabel, dialogTitle, fields } = $props();
 
 	let dialog;
 
@@ -22,11 +23,13 @@
 		</button>
 	</div>
 
-	<form method="POST" action="?/edit">
-        <label for={field.name} class="field-label">
-            {field.label}
-        </label>
-        <input id={field.name} name={field.name} class="field-box" >
+	<form method="POST" action="?/edit" use:enhance={() => { closeDialog() }}>
+        {#each fields as field}
+            <label for={field.name} class="field-label">
+                {field.label}
+            </label>
+            <input id={field.name} name={field.name} class="field-box" >
+        {/each}
 		<button type="submit" class="save-button">Save</button>
 	</form>
 </dialog>

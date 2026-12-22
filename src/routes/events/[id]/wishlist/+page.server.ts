@@ -1,6 +1,7 @@
 import { error, fail, redirect } from "@sveltejs/kit";
 import { ObjectId } from "mongodb";
 import { eventsCollection } from "#lib/events.server.js";
+import type { WishlistItem } from "#lib/types.js";
 
 export async function load({ params, locals }) {
     if (ObjectId.isValid(params.id) === false) {
@@ -12,9 +13,21 @@ export async function load({ params, locals }) {
         error(404, "event not found");
     }
 
+    const wishlist: WishlistItem[] = [];
+    for (const item of planEvent.wishlist) {
+        if (item.bought === false) {
+            wishlist.push(item);
+        }
+    }
+    for (const item of planEvent.wishlist) {
+        if (item.bought === true) {
+            wishlist.push(item);
+        }
+    }
+
     return {
         eventName: planEvent.name,
-        wishlist: planEvent.wishlist,
+        wishlist: wishlist,
     };
 }
 

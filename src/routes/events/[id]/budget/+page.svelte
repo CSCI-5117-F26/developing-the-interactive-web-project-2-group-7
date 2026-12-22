@@ -8,7 +8,7 @@
 
 	let expenseFields = [
 		{ label: "Expense name", name: "name", type: "text", optional: false },
-		{ label: "Amount ($)", name: "amount", type: "number", step: "0.01", optional: false },
+		{ label: "Amount", name: "amount", type: "number", step: "0.01", prefix: "$", optional: false },
 		{ label: "Notes", name: "notes", type: "textarea", optional: true }
 	];
 </script>
@@ -24,14 +24,22 @@
 			</button>
 		</div>
 
-		<p style="margin: 8px 0; font-size: 24px;">{"$" + data.total}</p>
+		<p style="margin: 8px 0; font-size: 24px;">{"$" + data.total.toFixed(2)}</p>
 
 		<div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-			<span class="item-sub">Spent: {"$" + data.spent}</span>
-			<span class="item-sub">Remaining: {"$" + (data.total - data.spent)}</span>
+			<span class="item-sub">Spent: {"$" + data.spent.toFixed(2)}</span>
+			{#if data.spent > data.total}
+				<span class="item-sub" style="color: var(--destructive);">Over budget: {"$" + (data.spent - data.total).toFixed(2)}</span>
+			{:else}
+				<span class="item-sub">Remaining: {"$" + (data.total - data.spent).toFixed(2)}</span>
+			{/if}
 		</div>
 
-		<ProgressBar done={data.spent} total={data.total} label="Budget spent" />
+		{#if data.spent > data.total}
+			<ProgressBar done={data.spent} total={data.total} label="Budget spent" --progress-fill="var(--destructive)" />
+		{:else}
+			<ProgressBar done={data.spent} total={data.total} label="Budget spent" />
+		{/if}
 	</div>
 
 	<AddItemDialog
@@ -49,7 +57,7 @@
 		{#each data.expenses as expense (expense.id)}
 			<li class="item-row">
 				<span class="item-title" style="flex-grow: 1;">{expense.name}</span>
-				<span>{"$" + expense.amount}</span>
+				<span>{"$" + expense.amount.toFixed(2)}</span>
 				<EditItemDialog dialogTitle="Edit Expense" fields={expenseFields} item={expense} />
 			</li>
 		{:else}
@@ -62,7 +70,10 @@
 	<h4>Total Budget</h4>
 
 	<form method="POST" action="?/setTotal">
-		<input type="number" name="total" step="0.01" min="0" value={data.total} required style="width: 100%; padding: 12px; box-sizing: border-box;" />
+		<div style="display: flex; align-items: center; gap: 8px;">
+			<span style="font-weight: 700;">$</span>
+			<input type="number" name="total" step="0.01" min="0" value={data.total} required style="width: 100%; padding: 12px; box-sizing: border-box;" />
+		</div>
 
 		<div class="dialog-buttons">
 			<button type="button" class="pure-button button-cancel" command="close" commandfor="total-dialog">Cancel</button>
