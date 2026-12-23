@@ -4,7 +4,7 @@
 	import { daysUntil } from '#lib/dates.ts';
 	import EditProfilePopup from '#lib/components/EditProfilePopup.svelte';
     import NotificationSettings from "#lib/components/NotificationSettings.svelte";
-    let { data }: PageProps = $props();
+    let { data, form }: PageProps = $props();
     const upcoming = $derived(data.events.filter((e) => daysUntil(e.date) >= 0).length);
     const past = $derived(data.events.filter((e) => daysUntil(e.date) < 0).length);
 
@@ -12,6 +12,12 @@
 
     function askLogout() {
         logoutDialog.open();
+    }
+
+    let deleteDialog: { open: () => void };
+
+    function askDelete() {
+        deleteDialog.open();
     }
 </script>
 
@@ -33,18 +39,26 @@
 </div>
 
 <div><h1 class="profile-section-title">Edit profile</h1></div>
+<!-- result of the last edit -->
+{#if form?.message}
+<p class="profile-saved" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> {form.message}</p>
+{/if}
 <div class="profile-action-container">
 <EditProfilePopup buttonLabel="Edit username" dialogTitle="Edit username" fields={[{name: "username", label: "Username"}]}/>
-<EditProfilePopup buttonLabel="Edit email" dialogTitle="Edit email" fields={[{name: "email", label: "Email"}]}/>
-<EditProfilePopup buttonLabel="Edit password" dialogTitle="Edit password" fields={[{name: "currentPassword", label: "Current Password"}, {name: "password", label: "New Password"}]}/>
+<EditProfilePopup buttonLabel="Edit password" dialogTitle="Edit password" fields={[{name: "currentPassword", label: "Current Password", type: "password"}, {name: "password", label: "New Password", type: "password"}]}/>
 </div>
 
-<!-- Should I change it to nav?? -->
+<!-- In profile -->
 <NotificationSettings />
 
 <!-- log out button -->
 <div class="logout-container">
 <button class="pill-button" onclick={askLogout}>Log out</button>
+</div>
+
+<!-- delete account -->
+<div class="delete-account-container">
+<button type="button" class="delete-account-button" onclick={askDelete}>Delete account</button>
 </div>
 
 <!-- logout confirmation dialog -->
@@ -53,6 +67,14 @@
     message="Are you sure you want to log out?"
     confirmLabel="Log out"
     action="/logout"
+/>
+
+<!-- delete account confirmation dialog -->
+<ConfirmDialog
+    bind:this={deleteDialog}
+    message="Delete your account? This permanently deletes your account and the events you created. This can't be undone."
+    confirmLabel="Delete account"
+    action="?/deleteAccount"
 />
 </div>
 
@@ -111,6 +133,19 @@
         color:var(--primary);
     }
 
+    .profile-saved {
+        margin: 0;
+        padding: 12px 20px;
+        border-radius: var(--radius);
+        background-color: var(--card);
+        color: var(--foreground);
+        font-size: 14px;
+    }
+
+    .profile-saved i {
+        color: var(--primary);
+    }
+
     .profile-action-container {
         background-color: var(--card);
         /* margin:5%;*/
@@ -135,6 +170,26 @@
         height:48px;
         align-items:center;
         border:none;
+    }
+
+    .delete-account-container {
+        display: flex;
+        justify-content: center;
+    }
+
+    .delete-account-button {
+        min-height: 44px;
+        padding: 0 12px;
+        border: none;
+        background: none;
+        color: var(--destructive);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .delete-account-button:hover {
+        text-decoration: underline;
     }
 
     .pill-button:hover {
