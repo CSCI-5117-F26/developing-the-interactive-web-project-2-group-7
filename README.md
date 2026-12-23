@@ -41,8 +41,10 @@ Which (if any) progressive web app feature(s) does your app support?
 
 **Is there anything special we need to know in order to effectively test your app? (optional):**
 
-* ...
-
+* Reminders go out once a day at about 8am Central. To get one, create an event for tomorrow or the day after, or a to-do due tomorrow; it shows up the next morning.
+* Only the owner can delete an event or invite and remove collaborators. Collaborators can edit everything else and see the edit history.
+* Invite a collaborator from Organizers on an event (Share link). Each link works once, for one person, and expires after 7 days. Open it in another account to join. Share Event sends the event details to guests through your device's share options.
+  
 ## Screenshots of Site (complete)
 <!--
 **[Add a screenshot of each key page](https://stackoverflow.com/questions/10189356/how-to-add-screenshot-to-readmes-in-github-repository)
@@ -101,8 +103,8 @@ along with a very brief caption:** -->
 
 
 
-### Profile and notifications
-![](screenshots/profile.png)
+### Profile and notifications in dark-mode
+![](screenshots/dark-mode.png)
 
 ## Mockup
 
