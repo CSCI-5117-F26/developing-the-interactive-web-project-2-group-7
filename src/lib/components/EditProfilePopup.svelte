@@ -1,15 +1,39 @@
 <script>
     import { enhance } from '$app/forms';
+	// fields: [{ name, label, type? }] 
 	let {buttonLabel, dialogTitle, fields } = $props();
 
 	let dialog;
+	let error = $state('');
+	let saving = $state(false);
 
 	function openDialog() {
+		error = '';
 		dialog.showModal();
 	}
 
 	function closeDialog() {
 		dialog.close();
+	}
+
+	// Failure or Success -> show respective msgs
+	/** @type {import('$app/forms').SubmitFunction} */
+	const handleSubmit = () => {
+		saving = true;
+		error = '';
+		return async ({ result, update }) => {
+			saving = false;
+			if (result.type === 'failure') {
+				error = result.data?.message ?? 'Could not save. Please try again.';
+				return;
+			}
+			if (result.type === 'error') {
+				error = 'Something went wrong. Please try again.';
+				return;
+			}
+			await update();
+			closeDialog();
+		};
 	}
 </script>
 
@@ -23,14 +47,23 @@
 		</button>
 	</div>
 
-	<form method="POST" action="?/edit" use:enhance={() => { closeDialog() }}>
+	<form method="POST" action="?/edit" use:enhance={handleSubmit}>
         {#each fields as field}
             <label for={field.name} class="field-label">
                 {field.label}
             </label>
-            <input id={field.name} name={field.name} class="field-box" >
+            <input
+				id={field.name}
+				name={field.name}
+				type={field.type ?? 'text'}
+				class="field-box"
+				required
+			>
         {/each}
-		<button type="submit" class="save-button">Save</button>
+		{#if error}
+			<p class="form-error" role="alert">{error}</p>
+		{/if}
+		<button type="submit" class="save-button" disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
 	</form>
 </dialog>
 
@@ -83,6 +116,17 @@
 		border-radius: var(--radius);
 		box-sizing: border-box;
 		font-size: 16px;
+	}
+
+	.form-error {
+		margin: -4px 0 12px;
+		color: var(--destructive, #c0392b);
+		font-size: 14px;
+	}
+
+	.save-button:disabled {
+		opacity: 0.6;
+		cursor: wait;
 	}
 
 	.save-button {

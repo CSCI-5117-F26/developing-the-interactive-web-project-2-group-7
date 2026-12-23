@@ -13,6 +13,8 @@
 	let status = $state<Status>('checking');
 	let busy = $state(false);
 	let message = $state('');
+	// true after a test notification was sent
+	let testSent = $state(false);
 
 	// The public key is base64url text
 	function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
@@ -117,10 +119,12 @@
 	async function sendTest() {
 		busy = true;
 		message = '';
+		testSent = false;
 		try {
 			const res = await fetch('/api/push/test', { method: 'POST' });
 			const { sent } = res.ok ? await res.json() : { sent: 0 };
-			message = sent > 0 ? 'Test notification sent!' : 'Could not send. Try turning notifications off and on.';
+			if (sent > 0) testSent = true;
+			else message = 'Could not send. Try turning notifications off and on.';
 		} catch {
 			message = 'Could not send. Please try again.';
 		} finally {
@@ -163,9 +167,18 @@
 
 		<!-- testing -->
 		{#if status === 'on'}
-			<button class="test-button" type="button" onclick={sendTest} disabled={busy}>
-				Send test notification
-			</button>
+			<div class="test-section">
+				<button class="test-button" type="button" onclick={sendTest} disabled={busy}>
+					Send test notification
+				</button>
+				{#if testSent}
+					<p class="sent" role="status">
+						<i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+						Test notification sent.
+					</p>
+					<p class="test-hint">Not showing up? Allow notifications for this site and turn off Do not disturb.</p>
+				{/if}
+			</div>
 		{/if}
 
 		{#if message}
@@ -235,6 +248,23 @@
 		font-weight: 600;
 		text-decoration: underline;
 		cursor: pointer;
+	}
+	.test-section {
+		margin-top: 16px;
+		padding-top: 4px;
+		border-top: 1px solid var(--border);
+	}
+	.sent {
+		margin: 0;
+		font-size: 14px;
+	}
+	.sent i {
+		color: var(--primary);
+	}
+	.test-hint {
+		margin: 4px 0 0;
+		color: var(--muted-foreground);
+		font-size: 13px;
 	}
 	button:disabled {
 		opacity: 0.6;
