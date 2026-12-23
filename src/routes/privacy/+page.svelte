@@ -5,7 +5,7 @@
 <!-- Public page ( linked from Google sign-in) -->
 <article class="privacy-page">
 	<h1>Privacy Policy</h1>
-	<p class="updated">Last updated: December 21, 2026</p>
+	<p class="updated">Last updated: December 22, 2026</p>
 
 	<p>
 		Plan-it is a student project for CSCI 5117 at the University of Minnesota. This page explains
@@ -39,9 +39,8 @@
 
 	<h2>Deleting your data</h2>
 	<p>
-		<!-- delete account not yet implemented -->
-		You can delete your events in the app at any time. To delete your account, contact the Plan-it
-		team (team HARMless, CSCI 5117).
+		You can delete your events in the app at any time. To delete your account, go to Profile and then Delete account. This permanently deletes your account, the events you created, your invite links
+		and notification settings, and removes you from events you were invited to.
 	</p>
 
 	<a class="back-link" href="/"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Back to Plan-it</a>
