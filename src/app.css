@@ -105,7 +105,14 @@ dialog {
 	width: 90%;
 	max-width: 420px;
 	box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
-	color: black;
+	background-color: var(--card);
+	color: var(--foreground);
+}
+
+/* Text inside popups in dark mode  */
+.dark dialog :is(input, textarea, select) {
+	background-color: var(--muted);
+	color: var(--foreground);
 }
 
 /* Darkens the page behind the popup */
