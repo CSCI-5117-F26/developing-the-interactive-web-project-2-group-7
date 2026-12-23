@@ -19,18 +19,19 @@ CSCI 5117, Fall 2026, [assignment description](https://canvas.umn.edu/courses/57
 
 **Describe the most challenging features you implemented
 (one sentence per bullet, maximum 4 bullets):**
-* Push notification scheduled daily to notify the owner and collaborators one week before, the day before and the day of an event, plus for to-dos that are due that day.
-* Collaboration: event owner can share one-time invite links to add collaborators that can then edit everything except deleting the event, can also see editing history.
+* Push notifications: Scheduled daily to notify the owner and collaborators one week before, the day before and the day of an event, plus for unfinished to-dos that are due that day.
+* Collaboration: Event owner can share one-time invite links to add collaborators that can then edit everything except deleting the event, can also see editing history.
+* Calendar: monthly view built on shadcn-svelte's calendar, with dots on days that have events and a list of each day's events.
 
 
 Which (if any) device integration(s) does your app support?
-* Push and Notifications APIs: reminders show up as system notifications on phone and desktop, and tapping them opens the matching event page.
-* Web Share API: "Share Event" and "Share collaboration link" open the device's native share options and unsupported browsers can copy the text to the clipboard instead.
+* Push and Notifications APIs: reminders show up as system notifications on phone and desktop, and tapping them opens the matching event or its to-do list.
+* Web Share API: "Share Event" and "Share link" (collaboration invite) open the device's native share options and unsupported browsers can copy the text to the clipboard instead.
 
 
 Which (if any) progressive web app feature(s) does your app support?
 * Installable app
-* You can still receive push notification even if the app isn't open
+* You can still receive push notifications even if the app isn't open
 
 
 
@@ -153,13 +154,13 @@ along with a very brief caption:** -->
 
 **Document integrations with 3rd Party code or services here.
 Please do not document required libraries (e.g., VUE, Firebase, vuefire).**
-
 * Google OAuth for SSO
 * web-push (Web Push/VAPID) to send reminder notifications to devices that turned notifications on
-* Vercel Cron Jobs (@vercel/functions) to run the daily reminder job at /api/cron/reminders
-* Nodemailer and Gmail SMTP to send forgot-password and reset emails.
+* Vercel Cron Jobs (vercel.json) to run the daily reminder job at /api/cron/reminders (set to daily at about 8am Central)
+* Nodemailer and Gmail SMTP to send sign-up verification and password reset emails
 * Tailwind CSS and shadcn-svelte (bits-ui, tailwind-variants, tw-animate-css) for UI components such as the calendar and popovers
 * @internationalized/date as the date handling for the calendar component
 * Font Awesome and Hugeicons for icons used throughout the app
 * Pure CSS
 * Figtree (Fontsource) as the app's font
+
