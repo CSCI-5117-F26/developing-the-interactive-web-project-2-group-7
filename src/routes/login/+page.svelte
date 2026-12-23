@@ -15,7 +15,7 @@
 	// only same-site paths
 	const redirectTo = $derived.by(() => {
 		const target = page.url.searchParams.get('redirectTo');
-		return target && target.startsWith('/') && !target.startsWith('//') ? target : '/';
+		return target && target.startsWith('/') && !target.startsWith('//') && !target.startsWith('/\\') ? target : '/';
 	});
 
 	// better-auth sends users back here with ?error=... if Google sign-in failed

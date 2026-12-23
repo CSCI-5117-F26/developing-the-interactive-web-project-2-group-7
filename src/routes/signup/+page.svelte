@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { page } from '$app/state';
 	import '#lib/components/auth/auth.css';
 	import PasswordField from '#lib/components/auth/PasswordField.svelte';
 	import GoogleButton from '#lib/components/auth/GoogleButton.svelte';
@@ -7,6 +8,13 @@
 
 	let { data, form }: PageProps = $props();
 	let submitting = $state(false);
+
+	// Keep ?redirectTo=  when switching to login or using Google
+	const loginHref = $derived(`/login${page.url.search}`);
+	const redirectTo = $derived.by(() => {
+		const target = page.url.searchParams.get('redirectTo');
+		return target && target.startsWith('/') && !target.startsWith('//') && !target.startsWith('/\\') ? target : '/';
+	});
 </script>
 
 <svelte:head>
@@ -73,12 +81,12 @@
 		</form>
 
 		{#if data.googleEnabled}
-			<GoogleButton />
+			<GoogleButton callbackURL={redirectTo} />
 		{/if}
 
 		<p class="auth-switch">
 			Already have an account?
-			<a href="/login">Sign in now!</a>
+			<a href={loginHref}>Sign in now!</a>
 		</p>
 	</div>
 </div>

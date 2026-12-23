@@ -7,9 +7,9 @@ import type { Actions, PageServerLoad } from './$types';
 // Show "Continue with Google" / "Forgot password?" only when their keys are set
 export const load: PageServerLoad = () => ({ googleEnabled, emailEnabled });
 
-// Only allow same-site relative paths
+// Only allow same-site relative paths 
 function safeRedirect(target: string | null): string {
-	return target && target.startsWith('/') && !target.startsWith('//') ? target : '/';
+	return target && target.startsWith('/') && !target.startsWith('//') && !target.startsWith('/\\') ? target : '/';
 }
 
 export const actions: Actions = {

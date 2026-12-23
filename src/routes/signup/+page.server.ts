@@ -6,8 +6,12 @@ import type { Actions, PageServerLoad } from './$types';
 // Show "Continue with Google" only when the Google keys are set
 export const load: PageServerLoad = () => ({ googleEnabled });
 
+function safeRedirect(target: string | null): string {
+	return target && target.startsWith('/') && !target.startsWith('//') && !target.startsWith('/\\') ? target : '/';
+}
+
 export const actions: Actions = {
-	default: async ({ request }) => {
+	default: async ({ request, url }) => {
 		const form = await request.formData();
 		const name = String(form.get('name') ?? '').trim();
 		const email = String(form.get('email') ?? '').trim();
@@ -31,6 +35,7 @@ export const actions: Actions = {
 			return fail(500, { name, email, message: 'Something went wrong. Please try again.' });
 		}
 
-		redirect(303, '/');
+		// back to where they were going (e.g. the invite they opened), else Home
+		redirect(303, safeRedirect(url.searchParams.get('redirectTo')));
 	}
 };
