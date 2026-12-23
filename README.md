@@ -47,8 +47,8 @@ Which (if any) progressive web app feature(s) does your app support?
 **[Add a screenshot of each key page](https://stackoverflow.com/questions/10189356/how-to-add-screenshot-to-readmes-in-github-repository)
 along with a very brief caption:** -->
 
-### Login and Sign up
-![](screenshots/login.png)
+### Sign up
+<!-- ![](screenshots/login.png) -->
 ![](screenshots/signup.png)
 
 ### Home
@@ -69,33 +69,36 @@ along with a very brief caption:** -->
 ### Event details
 ![](screenshots/event-details.png)
 
-### Organizers and edit history
-![](screenshots/organizers-and-history.png)
+### Edit event details
+![](screenshots/edit-details.png)
+
+### To-do list
+![](screenshots/todo.png)
+
+<!-- ### Wishlist
+![](screenshots/wishlist.png) -->
+
+### Guest list
+![](screenshots/guest-list.png)
+
+<!-- 
+### Itinerary
+![](screenshots/itinerary.png) -->
+
+### Budget tracker
+![](screenshots/budget.png)
+
+<!-- ### Organizers and edit history
+![](screenshots/organizers-and-history.png) -->
 
 ### Invite a collaborator with a one-time link
 ![](screenshots/invite-link.png)
 ![](screenshots/join-invite.png)
 
-### Edit event details
-![](screenshots/edit-details.png)
-
 ### Delete an event
 ![](screenshots/delete-event.png)
 
-### To-do list
-![](screenshots/todo.png)
 
-### Wishlist
-![](screenshots/wishlist.png)
-
-### Guest list
-![](screenshots/guest-list.png)
-
-### Itinerary
-![](screenshots/itinerary.png)
-
-### Budget tracker
-![](screenshots/budget.png)
 
 ### Profile and notifications
 ![](screenshots/profile.png)
