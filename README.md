@@ -165,4 +165,5 @@ Please do not document required libraries (e.g., VUE, Firebase, vuefire).**
 * Font Awesome and Hugeicons for icons used throughout the app
 * Pure CSS
 * Figtree (Fontsource) as the app's font
+* ChatGPT (OpenAI) was used to generate the background images displayed throughout the app.
 
