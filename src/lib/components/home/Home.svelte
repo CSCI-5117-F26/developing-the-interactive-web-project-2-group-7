@@ -1,7 +1,6 @@
 <script lang="ts">
 	import './home.css';
 	import ProgressBar from '#lib/components/ProgressBar.svelte';
-	import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
 	import {
 		countdownLabel,
 		daysUntil,
@@ -20,12 +19,6 @@
 	const next = $derived(upcoming[0]);
 	const later = $derived(upcoming.slice(1, 4));
 	const firstName = $derived(user.name.split(' ')[0]);
-
-	let logoutDialog;
-
-	function askLogout() {
-		logoutDialog.open();
-	}
 </script>
 
 <div class="home-page page-container">
@@ -35,10 +28,6 @@
 			<h1 class="page-title">Hi {firstName}!</h1>
 			<p class="home-tagline page-subtitle">Plan, organize, and have a stress-free event</p>
 		</div>
-		<!-- Temoporary logout for testing-->
-		<button class="home-logout" aria-label="Log out" title="Log out" onclick={askLogout}>
-			<i class="fa-solid fa-arrow-right-from-bracket"></i>
-		</button>
 	</header>
 
 	{#if next}
@@ -136,11 +125,4 @@
 			</a>
 		</section>
 	{/if}
-
-	<ConfirmDialog
-		bind:this={logoutDialog}
-		message="Are you sure you want to log out?"
-		confirmLabel="Log out"
-		action="/logout"
-	/>
 </div>
