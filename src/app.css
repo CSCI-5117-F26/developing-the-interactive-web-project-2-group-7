@@ -33,6 +33,7 @@
 
 /* Dark mode colors */
 .dark {
+    color-scheme: dark;
     --background: #09090f;
     --foreground: #eeeef8;
     --card: #191a2e;
