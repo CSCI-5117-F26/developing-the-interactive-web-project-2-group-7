@@ -5,7 +5,7 @@ CSCI 5117, Fall 2026, [assignment description](https://canvas.umn.edu/courses/57
 ## App Info:
 
 * Team Name: HARMless
-* App Name: Plan-it
+* App Name: 🌎 Plan-it
 * App Link: <https://developing-the-interactive-web-proj-eta.vercel.app>
 
 ### Students
@@ -34,51 +34,7 @@ Which (if any) progressive web app feature(s) does your app support?
 
 
 
-## Mockup
 
-<!-- **[Add images/photos that show your mockup](https://stackoverflow.com/questions/10189356/how-to-add-screenshot-to-readmes-in-github-repository) along with a very brief caption:** -->
-
-[Link to Figma](https://www.figma.com/design/gbpX9Qh82GEYrpzjKzrwg2/5117--HARMless?node-id=578-2463&t=WlTZcjI9t9yDhzQg-0)
-<!--
-### Splash page (load screen), Signup, and Login
-![](mockups/login-signup.png)
-
-### Home page
-![](mockups/home.png)
-
-### Calendar view
-![](mockups/calendar.png)
-
-### Set up an event
-![](mockups/event-setup.png)
-
-### View/Modify event details
-![](mockups/event-details.png)
-
-### Todo list
-![](mockups/todo.png)
-
-### Wishlist
-![](mockups/wishlist.png)
-
-### Guest list
-![](mockups/guestlist.png)
-
-### Itinerary
-![](mockups/itinerary.png)
-
-### Budget Tracking
-![](mockups/budget-tracking.png)
-
-### My events view
-![](mockups/my-events.png)
-
-### Delete an event
-![](mockups/delete-event.png)
-
-### Profile and logout
-![](mockups/profile.png)
--->
 
 ## Testing Notes
 
@@ -87,9 +43,9 @@ Which (if any) progressive web app feature(s) does your app support?
 * ...
 
 ## Screenshots of Site (complete)
-
+<!--
 **[Add a screenshot of each key page](https://stackoverflow.com/questions/10189356/how-to-add-screenshot-to-readmes-in-github-repository)
-along with a very brief caption:**
+along with a very brief caption:** -->
 
 ### Login and Sign up
 ![](screenshots/login.png)
@@ -144,7 +100,51 @@ along with a very brief caption:**
 ### Profile and notifications
 ![](screenshots/profile.png)
 
+## Mockup
 
+<!-- **[Add images/photos that show your mockup](https://stackoverflow.com/questions/10189356/how-to-add-screenshot-to-readmes-in-github-repository) along with a very brief caption:** -->
+
+[Link to Figma](https://www.figma.com/design/gbpX9Qh82GEYrpzjKzrwg2/5117--HARMless?node-id=578-2463&t=WlTZcjI9t9yDhzQg-0)
+<!--
+### Splash page (load screen), Signup, and Login
+![](mockups/login-signup.png)
+
+### Home page
+![](mockups/home.png)
+
+### Calendar view
+![](mockups/calendar.png)
+
+### Set up an event
+![](mockups/event-setup.png)
+
+### View/Modify event details
+![](mockups/event-details.png)
+
+### Todo list
+![](mockups/todo.png)
+
+### Wishlist
+![](mockups/wishlist.png)
+
+### Guest list
+![](mockups/guestlist.png)
+
+### Itinerary
+![](mockups/itinerary.png)
+
+### Budget Tracking
+![](mockups/budget-tracking.png)
+
+### My events view
+![](mockups/my-events.png)
+
+### Delete an event
+![](mockups/delete-event.png)
+
+### Profile and logout
+![](mockups/profile.png)
+-->
 
 ## External Dependencies
 
